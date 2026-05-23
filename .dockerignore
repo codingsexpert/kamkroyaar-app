@@ -1,0 +1,10 @@
+.git
+.gitignore
+.next
+node_modules
+.venv-pdf
+.tmp-test
+*.log
+.DS_Store
+Users
+PRODUCT_ARCHITECTURE.md
