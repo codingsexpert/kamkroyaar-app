@@ -12,8 +12,9 @@ const contentSecurityPolicy = [
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
-  ...(process.env.NODE_ENV === 'production' ? ["upgrade-insecure-requests"] : []),
-].join("; ")
+  ...(process.env.NEXT_PUBLIC_SITE_URL?.startsWith('https://') ? 
+["upgrade-insecure-requests"] : []),
+
 
 const nextConfig = {
   allowedDevOrigins: ['192.168.31.108'],
