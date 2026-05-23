@@ -16,6 +16,7 @@ const contentSecurityPolicy = [
 ["upgrade-insecure-requests"] : []),
 
 
+
 const nextConfig = {
   allowedDevOrigins: ['192.168.31.108'],
   poweredByHeader: false,
