@@ -38,7 +38,7 @@ export default function PrivacyPage() {
 
           <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">Privacy Policy</h1>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
-            KamKroYaar is designed with a privacy-first workflow. Below is a short and clear summary of what the tool processes and what it does not.
+            PixlExpert is designed with a privacy-first workflow. Below is a short and clear summary of what the tool processes and what it does not.
           </p>
         </div>
 

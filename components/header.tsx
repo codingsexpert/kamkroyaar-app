@@ -32,7 +32,7 @@ export function Header() {
             <FileDown className="h-5 w-5 text-primary-foreground" />
           </div>
           <span className="text-lg font-semibold tracking-[-0.03em] sm:text-xl">
-            KamKro<span className="text-primary">Yaar</span>
+            Pixl<span className="text-primary">Expert</span>
           </span>
         </Link>
 
@@ -78,7 +78,7 @@ export function Header() {
                     <FileDown className="h-4 w-4 text-primary-foreground" />
                   </span>
                   <span>
-                    KamKro<span className="text-primary">Yaar</span>
+                    Pixl<span className="text-primary">Expert</span>
                   </span>
                 </SheetTitle>
                 <SheetDescription className="text-left">

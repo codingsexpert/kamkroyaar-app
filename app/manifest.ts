@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next"
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "KamKroYaar Compressor",
-    short_name: "KamKroYaar",
+    name: "PixlExpert Compressor",
+    short_name: "PixlExpert",
     description:
       "Compress images and PDFs in your browser with a fast, privacy-first workflow.",
     start_url: "/",

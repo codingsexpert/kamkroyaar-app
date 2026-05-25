@@ -75,7 +75,7 @@ export function FeaturesSection() {
             Why it works
           </div>
           <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
-            Why Choose <span className="text-primary">KamKroYaar</span>?
+            Why Choose <span className="text-primary">PixlExpert</span>?
           </h2>
           <p className="mt-4 text-muted-foreground">
             Simple, fast, and private file compression without extra friction.

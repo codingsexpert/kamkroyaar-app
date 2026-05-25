@@ -9,7 +9,7 @@ export async function GET() {
   return NextResponse.json({
     status: "ok",
     timestamp: new Date().toISOString(),
-    service: "kamkroyaar",
+    service: "pixlexpert",
     version: 1,
     capabilities,
   })

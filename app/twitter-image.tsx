@@ -1,7 +1,7 @@
 import OpenGraphImage from "./opengraph-image"
 
 export const runtime = "edge"
-export const alt = "KamKroYaar"
+export const alt = "PixlExpert"
 export const size = {
   width: 1200,
   height: 630,

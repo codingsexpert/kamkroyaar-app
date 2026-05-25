@@ -38,7 +38,7 @@ export default function TermsPage() {
 
           <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">Terms of Use</h1>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
-            KamKroYaar is a lightweight browser-based tool. Below is a simple summary of the basic conditions and user responsibilities that apply when using it.
+            PixlExpert is a lightweight browser-based tool. Below is a simple summary of the basic conditions and user responsibilities that apply when using it.
           </p>
         </div>
 

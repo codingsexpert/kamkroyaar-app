@@ -11,12 +11,12 @@ const siteUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  applicationName: 'KamKroYaar',
-  title: 'KamKroYaar - Image and PDF Compressor',
+  applicationName: 'PixlExpert',
+  title: 'PixlExpert - Image and PDF Compressor',
   description: 'Compress images and PDFs online with a fast, privacy-first workflow. Reduce file size right in your browser.',
   keywords: ['image compressor', 'pdf compressor', 'file size reducer', 'compress images', 'compress pdf', 'online compressor', 'free file compressor'],
-  authors: [{ name: 'KamKroYaar' }],
-  creator: 'KamKroYaar',
+  authors: [{ name: 'PixlExpert' }],
+  creator: 'PixlExpert',
   alternates: {
     canonical: '/',
   },
@@ -29,24 +29,24 @@ export const metadata: Metadata = {
   },
   manifest: '/manifest.webmanifest',
   openGraph: {
-    title: 'KamKroYaar - Image and PDF Compressor',
+    title: 'PixlExpert - Image and PDF Compressor',
     description: 'Compress images and PDFs with a fast, privacy-first workflow directly in your browser.',
     type: 'website',
     locale: 'en_IN',
-    siteName: 'KamKroYaar',
+    siteName: 'PixlExpert',
     url: '/',
     images: [
       {
         url: '/opengraph-image',
         width: 1200,
         height: 630,
-        alt: 'KamKroYaar social preview',
+        alt: 'PixlExpert social preview',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'KamKroYaar - Image and PDF Compressor',
+    title: 'PixlExpert - Image and PDF Compressor',
     description: 'Compress images and PDFs directly in your browser with a fast, privacy-first workflow.',
     images: ['/twitter-image'],
   },

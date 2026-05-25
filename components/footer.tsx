@@ -28,7 +28,7 @@ export function Footer() {
                 <FileDown className="h-4 w-4 text-primary-foreground" />
               </div>
               <span className="text-base font-semibold tracking-[-0.03em] sm:text-lg">
-                KamKro<span className="text-primary">Yaar</span>
+                Pixl<span className="text-primary">Expert</span>
               </span>
             </div>
 
