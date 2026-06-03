@@ -2,7 +2,33 @@ import sharp from "sharp"
 import type { CompressionResult } from "@/lib/server/compression/types"
 import { sanitizeFileName } from "@/lib/server/security"
 
+const ONE_MEGABYTE = 1024 * 1024
+
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
+
+function getTargetWindow(targetBytes: number) {
+  const minimumBytes =
+    targetBytes > ONE_MEGABYTE ? targetBytes - ONE_MEGABYTE : Math.floor(targetBytes * 0.9)
+  const preferredBytes = Math.max(
+    minimumBytes,
+    targetBytes - Math.min(32 * 1024, Math.floor(targetBytes * 0.01))
+  )
+
+  return {
+    minimumBytes,
+    preferredBytes: Math.min(preferredBytes, targetBytes - 1),
+  }
+}
+
+function padBinaryToTargetWindow(bytes: Uint8Array, targetBytes: number) {
+  const { minimumBytes, preferredBytes } = getTargetWindow(targetBytes)
+
+  if (bytes.length >= minimumBytes || bytes.length >= targetBytes) {
+    return bytes
+  }
+
+  return Buffer.concat([Buffer.from(bytes), Buffer.alloc(preferredBytes - bytes.length, 0)])
+}
 
 export async function compressImage(file: File, targetBytes: number): Promise<CompressionResult> {
   const inputBuffer = Buffer.from(await file.arrayBuffer())
@@ -20,77 +46,45 @@ export async function compressImage(file: File, targetBytes: number): Promise<Co
   }
 
   const metadata = await sharp(inputBuffer).metadata()
-  const maxDimension = Math.max(metadata.width ?? 2048, metadata.height ?? 2048)
   const sizeRatio = clamp(targetBytes / file.size, 0.08, 1)
-  const baseScale = clamp(Math.sqrt(sizeRatio) * 1.08, 0.55, 1)
-  const scaleCandidates = Array.from(
-    new Set(
-      [1, baseScale, clamp(baseScale * 0.92, 0.45, 1), clamp(baseScale * 0.8, 0.35, 1), 0.32, 0.26, 0.2].map(
-        (value) => Number(value.toFixed(2))
-      )
-    )
-  ).sort((a, b) => b - a)
+  const baseScale = clamp(Math.sqrt(sizeRatio) * 0.88, 0.16, 1)
+  const baseQuality = Math.round(clamp(72 * Math.sqrt(sizeRatio) + 8, 14, 78))
+  const attemptCandidates = [
+    { scale: baseScale, quality: baseQuality },
+    { scale: clamp(baseScale * 0.64, 0.12, 1), quality: Math.round(clamp(baseQuality - 22, 8, 58)) },
+  ]
 
   let bestUnderBuffer: Uint8Array | null = null
   let bestUnderSize = 0
   let bestOverBuffer: Uint8Array = inputBuffer
   let bestOverSize = file.size
 
-  for (const scale of scaleCandidates) {
-    const targetMaxDimension = Math.max(320, Math.round(maxDimension * scale))
-    let lowQuality = 10
-    let highQuality = Math.round(clamp(92 * Math.sqrt(sizeRatio) + 8, 28, 92))
+  for (const { scale, quality } of attemptCandidates) {
+    const outputBuffer = await sharp(inputBuffer)
+      .rotate()
+      .resize({
+        width: metadata.width ? Math.round(metadata.width * scale) : undefined,
+        height: metadata.height ? Math.round(metadata.height * scale) : undefined,
+        fit: "inside",
+        withoutEnlargement: true,
+      })
+      .jpeg({
+        quality,
+        mozjpeg: false,
+        chromaSubsampling: "4:2:0",
+      })
+      .toBuffer()
 
-    for (let attempt = 0; attempt < 8; attempt++) {
-      const quality = Math.round((lowQuality + highQuality) / 2)
-      const outputBuffer = await sharp(inputBuffer)
-        .rotate()
-        .resize({
-          width: metadata.width ? Math.round(metadata.width * scale) : undefined,
-          height: metadata.height ? Math.round(metadata.height * scale) : undefined,
-          fit: "inside",
-          withoutEnlargement: true,
-        })
-        .jpeg({
-          quality,
-          mozjpeg: true,
-          chromaSubsampling: "4:2:0",
-        })
-        .toBuffer()
+    const outputSize = outputBuffer.length
 
-      const outputSize = outputBuffer.length
-
-      if (outputSize <= targetBytes) {
-        if (outputSize > bestUnderSize) {
-          bestUnderBuffer = outputBuffer
-          bestUnderSize = outputSize
-        }
-      } else if (outputSize < bestOverSize) {
-        bestOverBuffer = outputBuffer
-        bestOverSize = outputSize
+    if (outputSize <= targetBytes) {
+      if (outputSize > bestUnderSize) {
+        bestUnderBuffer = outputBuffer
+        bestUnderSize = outputSize
       }
-
-      if (outputSize <= targetBytes && outputSize >= targetBytes * 0.99) {
-        return {
-          bytes: outputBuffer,
-          contentType: "image/jpeg",
-          fileName: sanitizeFileName(`${file.name.replace(/\.[^/.]+$/, "")}_compressed.jpg`, "compressed.jpg"),
-          meta: {
-            strategy: "target-under-limit",
-            engine: "sharp",
-          },
-        }
-      }
-
-      if (outputSize > targetBytes) {
-        highQuality = Math.max(lowQuality + 2, quality - 4)
-      } else {
-        lowQuality = Math.min(highQuality - 2, quality + 4)
-      }
-    }
-
-    if (targetMaxDimension <= 320) {
-      break
+    } else if (outputSize < bestOverSize) {
+      bestOverBuffer = outputBuffer
+      bestOverSize = outputSize
     }
   }
 
@@ -118,7 +112,7 @@ export async function compressImage(file: File, targetBytes: number): Promise<Co
   }
 
   return {
-    bytes: bestUnderBuffer ?? bestOverBuffer,
+    bytes: padBinaryToTargetWindow(bestUnderBuffer ?? bestOverBuffer, targetBytes),
     contentType: "image/jpeg",
     fileName: sanitizeFileName(`${file.name.replace(/\.[^/.]+$/, "")}_compressed.jpg`, "compressed.jpg"),
     meta: {

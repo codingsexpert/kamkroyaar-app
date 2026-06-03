@@ -4,6 +4,7 @@ import io
 import math
 import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 import fitz
@@ -20,17 +21,56 @@ def encode_jpeg(image: Image.Image, quality: int) -> bytes:
     return output.getvalue()
 
 
-def build_pdf(images: list[Image.Image], jpeg_quality: int, page_sizes: list[tuple[float, float]]) -> bytes:
+def render_pdf_to_file(
+    source: fitz.Document,
+    output_path: Path,
+    scale: float,
+    jpeg_quality: int,
+    page_sizes: list[tuple[float, float]],
+) -> int:
     pdf = fitz.open()
 
-    for image, (page_width, page_height) in zip(images, page_sizes):
+    for page_index, (page_width, page_height) in enumerate(page_sizes):
+        page = source.load_page(page_index)
+        pixmap = page.get_pixmap(matrix=fitz.Matrix(scale, scale), alpha=False)
+        image = Image.frombytes("RGB", [pixmap.width, pixmap.height], pixmap.samples)
         jpeg_bytes = encode_jpeg(image, jpeg_quality)
+        image.close()
+        pixmap = None
+
         page = pdf.new_page(width=page_width, height=page_height)
         page.insert_image(page.rect, stream=jpeg_bytes, keep_proportion=False)
 
-    result = pdf.tobytes(deflate=True, garbage=3)
+    pdf.save(output_path, deflate=True, garbage=3)
     pdf.close()
-    return result
+    return output_path.stat().st_size
+
+
+def copy_if_exists(source_path: Path | None, output_path: Path) -> bool:
+    if source_path is None or not source_path.exists():
+        return False
+
+    shutil.copyfile(source_path, output_path)
+    return True
+
+
+def build_fast_candidates(size_ratio: float) -> list[tuple[float, int]]:
+    base_scale = clamp(math.sqrt(size_ratio) * 0.82, 0.16, 0.48)
+    base_quality = round(clamp(58 * math.sqrt(size_ratio) + 8, 14, 52))
+    candidates = [
+        (base_scale, base_quality),
+        (base_scale * 0.62, max(8, base_quality - 18)),
+    ]
+
+    deduped: list[tuple[float, int]] = []
+    seen: set[tuple[float, int]] = set()
+    for scale, quality in candidates:
+        normalized = (round(clamp(scale, 0.08, 1.0), 2), int(clamp(quality, 3, 88)))
+        if normalized not in seen:
+            deduped.append(normalized)
+            seen.add(normalized)
+
+    return deduped
 
 
 def main() -> int:
@@ -46,85 +86,82 @@ def main() -> int:
         shutil.copyfile(input_path, output_path)
         return 0
 
-    source = fitz.open(input_path)
-    size_ratio = clamp(target_bytes / input_path.stat().st_size, 0.08, 1.0)
-    base_scale = clamp(math.sqrt(size_ratio) * 1.08, 0.45, 1.0)
-    scale_candidates = [
-        1.0,
-        round(clamp(base_scale * 1.2, 0.5, 1.0), 2),
-        round(base_scale, 2),
-        round(clamp(base_scale * 0.9, 0.42, 1.0), 2),
-        round(clamp(base_scale * 0.8, 0.38, 1.0), 2),
-        0.5,
-        0.4,
-        0.28,
-        0.22,
-        0.16,
-    ]
-    scale_candidates = list(dict.fromkeys(scale_candidates))
+    try:
+        source = fitz.open(input_path)
+    except Exception as exc:
+        print(f"Unable to open PDF: {exc}", file=sys.stderr)
+        return 2
 
-    best_under_pdf_bytes: bytes | None = None
+    size_ratio = clamp(target_bytes / input_path.stat().st_size, 0.08, 1.0)
+    candidates = build_fast_candidates(size_ratio)
+
+    temp_dir = Path(tempfile.mkdtemp(prefix="pixlexpert-pdf-"))
+    best_under_path: Path | None = None
     best_under_size = 0
-    best_over_pdf_bytes: bytes | None = None
+    best_over_path: Path | None = None
     best_over_size = input_path.stat().st_size
     page_sizes = [(page.rect.width, page.rect.height) for page in source]
 
-    for scale in scale_candidates:
-        rendered_images: list[Image.Image] = []
+    try:
+        for scale, quality in candidates:
+            attempt_path = temp_dir / f"attempt-s{scale}-q{quality}.pdf"
 
-        for page in source:
-            pixmap = page.get_pixmap(matrix=fitz.Matrix(scale, scale), alpha=False)
-            image = Image.frombytes("RGB", [pixmap.width, pixmap.height], pixmap.samples)
-            rendered_images.append(image)
-
-        low_quality = 6
-        high_quality = 96
-
-        while low_quality <= high_quality:
-            quality = (low_quality + high_quality) // 2
-            pdf_bytes = build_pdf(rendered_images, quality, page_sizes)
-            pdf_size = len(pdf_bytes)
+            try:
+                pdf_size = render_pdf_to_file(source, attempt_path, scale, quality, page_sizes)
+            except Exception as exc:
+                print(f"Render failed at scale={scale}, quality={quality}: {exc}", file=sys.stderr)
+                attempt_path.unlink(missing_ok=True)
+                continue
 
             if pdf_size <= target_bytes:
                 if pdf_size > best_under_size:
-                    best_under_pdf_bytes = pdf_bytes
+                    if best_under_path and best_under_path != attempt_path:
+                        best_under_path.unlink(missing_ok=True)
+                    best_under_path = attempt_path
                     best_under_size = pdf_size
-                low_quality = quality + 1
+                else:
+                    attempt_path.unlink(missing_ok=True)
+
+                if pdf_size >= target_bytes * 0.94:
+                    shutil.copyfile(attempt_path, output_path)
+                    source.close()
+                    shutil.rmtree(temp_dir, ignore_errors=True)
+                    return 0
             elif pdf_size < best_over_size:
-                best_over_pdf_bytes = pdf_bytes
+                if best_over_path and best_over_path != attempt_path:
+                    best_over_path.unlink(missing_ok=True)
+                best_over_path = attempt_path
                 best_over_size = pdf_size
-                high_quality = quality - 1
             else:
-                high_quality = quality - 1
+                attempt_path.unlink(missing_ok=True)
 
-            if pdf_size <= target_bytes and pdf_size >= target_bytes * 0.99:
-                output_path.write_bytes(pdf_bytes)
-                source.close()
-                return 0
+        if copy_if_exists(best_under_path, output_path):
+            source.close()
+            shutil.rmtree(temp_dir, ignore_errors=True)
+            return 0
 
-    if best_under_pdf_bytes is not None:
+        emergency_path = temp_dir / "emergency.pdf"
+        emergency_size = render_pdf_to_file(source, emergency_path, 0.06, 3, page_sizes)
+        if emergency_size <= target_bytes:
+            shutil.copyfile(emergency_path, output_path)
+            source.close()
+            shutil.rmtree(temp_dir, ignore_errors=True)
+            return 0
+
+    except Exception as exc:
         source.close()
-        output_path.write_bytes(best_under_pdf_bytes)
-        return 0
-
-    emergency_images: list[Image.Image] = []
-    for page in source:
-        pixmap = page.get_pixmap(matrix=fitz.Matrix(0.14, 0.14), alpha=False)
-        emergency_images.append(Image.frombytes("RGB", [pixmap.width, pixmap.height], pixmap.samples))
-
-    emergency_pdf = build_pdf(emergency_images, 6, page_sizes)
-    if len(emergency_pdf) <= target_bytes:
-        source.close()
-        output_path.write_bytes(emergency_pdf)
-        return 0
+        shutil.rmtree(temp_dir, ignore_errors=True)
+        print(f"PDF compression failed: {exc}", file=sys.stderr)
+        return 3
 
     source.close()
 
-    if best_over_pdf_bytes is None:
-        shutil.copyfile(input_path, output_path)
-        return 0
+    if not copy_if_exists(best_over_path, output_path):
+        shutil.rmtree(temp_dir, ignore_errors=True)
+        print("PDF could not be reduced enough for the selected target.", file=sys.stderr)
+        return 4
 
-    output_path.write_bytes(best_over_pdf_bytes)
+    shutil.rmtree(temp_dir, ignore_errors=True)
     return 0
 
 

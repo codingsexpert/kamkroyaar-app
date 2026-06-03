@@ -16,6 +16,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Switch } from "@/components/ui/switch"
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024 // 10MB
+const IMAGE_REQUEST_TIMEOUT_MS = 12 * 1000
 const ACCEPTED_IMAGE_TYPES = {
   "image/jpeg": [".jpg", ".jpeg"],
   "image/png": [".png"],
@@ -124,23 +125,30 @@ export function ImageCompressor() {
     const formData = new FormData()
     formData.append("file", file)
     formData.append("targetBytes", String(targetBytes))
+    const abortController = new AbortController()
+    const timeoutId = window.setTimeout(() => abortController.abort(), IMAGE_REQUEST_TIMEOUT_MS)
 
-    const response = await fetch("/api/compress/image", {
-      method: "POST",
-      body: formData,
-    })
+    try {
+      const response = await fetch("/api/compress/image", {
+        method: "POST",
+        body: formData,
+        signal: abortController.signal,
+      })
 
-    if (!response.ok) {
-      throw new Error("Native compression failed")
+      if (!response.ok) {
+        throw new Error("Native compression failed")
+      }
+
+      const blob = await response.blob()
+      const fileName =
+        response.headers.get("x-output-filename") ?? `${file.name.replace(/\.[^/.]+$/, "")}_compressed.jpg`
+
+      return new File([blob], fileName, {
+        type: blob.type || "image/jpeg",
+      })
+    } finally {
+      window.clearTimeout(timeoutId)
     }
-
-    const blob = await response.blob()
-    const fileName =
-      response.headers.get("x-output-filename") ?? `${file.name.replace(/\.[^/.]+$/, "")}_compressed.jpg`
-
-    return new File([blob], fileName, {
-      type: blob.type || "image/jpeg",
-    })
   }
 
   const compressImageNearTarget = async (
@@ -159,55 +167,42 @@ export function ImageCompressor() {
     imageBitmap.close()
 
     const sizeRatio = clamp(targetBytes / file.size, 0.08, 1)
-    const baseScale = clamp(Math.sqrt(sizeRatio) * 1.08, 0.55, 1)
+    const baseScale = clamp(Math.sqrt(sizeRatio) * 0.88, 0.16, 1)
     const scaleCandidates = Array.from(
-      new Set([1, baseScale, clamp(baseScale * 0.88, 0.5, 1)].map((value) => Number(value.toFixed(2))))
+      new Set([baseScale, clamp(baseScale * 0.64, 0.12, 1)].map((value) => Number(value.toFixed(2))))
     ).sort((a, b) => b - a)
-    const totalAttempts = scaleCandidates.length * 4
+    const totalAttempts = scaleCandidates.length
 
     for (let scaleIndex = 0; scaleIndex < scaleCandidates.length; scaleIndex++) {
       const scale = scaleCandidates[scaleIndex]
       const targetMaxDimension = Math.max(320, Math.round(maxDimension * scale))
-      let lowQuality = 0.35
-      let highQuality = clamp(0.9 * Math.sqrt(sizeRatio) + 0.1, 0.45, 0.92)
+      const quality = Number(
+        clamp(0.72 * Math.sqrt(sizeRatio) + 0.08 - scaleIndex * 0.22, 0.08, 0.78).toFixed(2)
+      )
 
-      for (let attempt = 0; attempt < 4; attempt++) {
-        const quality = Number((((lowQuality + highQuality) / 2)).toFixed(2))
-        const attemptIndex = scaleIndex * 4 + attempt
+      const result = await imageCompression(file, {
+        maxSizeMB: Math.max(targetBytes / (1024 * 1024), 0.05),
+        maxWidthOrHeight: targetMaxDimension,
+        useWebWorker: true,
+        initialQuality: quality,
+        alwaysKeepResolution: scale >= 0.99,
+        maxIteration: 2,
+        onProgress: (progress: number) => {
+          const stepProgress = ((scaleIndex + progress / 100) / totalAttempts) * 100
+          onProgress(stepProgress)
+        },
+      })
 
-        const result = await imageCompression(file, {
-          maxSizeMB: Math.max(targetBytes / (1024 * 1024), 0.05),
-          maxWidthOrHeight: targetMaxDimension,
-          useWebWorker: true,
-          initialQuality: quality,
-          alwaysKeepResolution: scale >= 0.99,
-          onProgress: (progress: number) => {
-            const stepProgress = ((attemptIndex + progress / 100) / totalAttempts) * 100
-            onProgress(stepProgress)
-          },
-        })
+      const overshoot = result.size - targetBytes
+      const score = overshoot > 0 ? overshoot * 1.4 : Math.abs(overshoot) * 4
 
-        const overshoot = result.size - targetBytes
-        const score = overshoot > 0 ? overshoot * 1.4 : Math.abs(overshoot) * 4
+      if (score < bestScore) {
+        bestFile = result
+        bestScore = score
+      }
 
-        if (score < bestScore) {
-          bestFile = result
-          bestScore = score
-        }
-
-        if (result.size > targetBytes) {
-          highQuality = Math.max(lowQuality + 0.02, quality - 0.04)
-        } else {
-          lowQuality = Math.min(highQuality - 0.02, quality + 0.04)
-        }
-
-        if (result.size <= targetBytes && result.size >= targetBytes * 0.985) {
-          return result
-        }
-
-        if (result.size > targetBytes * 0.99 && result.size <= targetBytes * 1.02) {
-          return result
-        }
+      if (result.size <= targetBytes && result.size >= targetBytes * 0.985) {
+        return result
       }
     }
 
@@ -490,45 +485,55 @@ export function ImageCompressor() {
                   </p>
                   
                   {/* Custom Size Input */}
-                  <div className="flex flex-col gap-2 sm:flex-row">
-                    <Input
-                      type="number"
-                      value={targetSizeInput}
-                      onChange={(e) => {
-                        resetProcessedFiles()
-                        setTargetSizeInput(e.target.value)
-                        const parsedValue = parseInt(e.target.value, 10)
-                        if (!Number.isNaN(parsedValue) && parsedValue > 0) {
+                  <div className="space-y-2">
+                    <Label className="text-xs font-medium text-muted-foreground">
+                      Custom target size - type your own number
+                    </Label>
+                    <div className="flex flex-col gap-2 sm:flex-row">
+                      <Input
+                        type="number"
+                        value={targetSizeInput}
+                        placeholder={targetUnit === "KB" ? "Example: 500" : "Example: 2"}
+                        aria-label="Enter custom image target size"
+                        onChange={(e) => {
+                          resetProcessedFiles()
+                          setTargetSizeInput(e.target.value)
+                          const parsedValue = parseInt(e.target.value, 10)
+                          if (!Number.isNaN(parsedValue) && parsedValue > 0) {
+                            setTargetSize(parsedValue)
+                          }
+                        }}
+                        onBlur={() => {
+                          const parsedValue = Math.max(1, parseInt(targetSizeInput, 10) || 1)
                           setTargetSize(parsedValue)
-                        }
-                      }}
-                      onBlur={() => {
-                        const parsedValue = Math.max(1, parseInt(targetSizeInput, 10) || 1)
-                        setTargetSize(parsedValue)
-                        setTargetSizeInput(String(parsedValue))
-                      }}
-                      className="flex-1"
-                      min={1}
-                      max={targetUnit === "KB" ? 10240 : 10}
-                    />
-                    <Select
-                      value={targetUnit}
-                      onValueChange={(v) => {
-                        resetProcessedFiles()
-                        const parsedValue = Math.max(1, parseInt(targetSizeInput, 10) || 1)
-                        setTargetSize(parsedValue)
-                        setTargetSizeInput(String(parsedValue))
-                        setTargetUnit(v as SizeUnit)
-                      }}
-                    >
-                      <SelectTrigger className="w-full sm:w-24">
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="KB">KB</SelectItem>
-                        <SelectItem value="MB">MB</SelectItem>
-                      </SelectContent>
-                    </Select>
+                          setTargetSizeInput(String(parsedValue))
+                        }}
+                        className="flex-1"
+                        min={1}
+                        max={targetUnit === "KB" ? 10240 : 10}
+                      />
+                      <Select
+                        value={targetUnit}
+                        onValueChange={(v) => {
+                          resetProcessedFiles()
+                          const parsedValue = Math.max(1, parseInt(targetSizeInput, 10) || 1)
+                          setTargetSize(parsedValue)
+                          setTargetSizeInput(String(parsedValue))
+                          setTargetUnit(v as SizeUnit)
+                        }}
+                      >
+                        <SelectTrigger className="w-full sm:w-24">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="KB">KB</SelectItem>
+                          <SelectItem value="MB">MB</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      Enter the size you want, then choose KB or MB. Example: type 500 with KB, or 2 with MB.
+                    </p>
                   </div>
 
                   {/* Quick Presets */}

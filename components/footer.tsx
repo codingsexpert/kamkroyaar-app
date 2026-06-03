@@ -11,11 +11,20 @@ export function Footer() {
   useEffect(() => {
     router.prefetch("/privacy")
     router.prefetch("/terms")
+    router.prefetch("/image-compressor")
+    router.prefetch("/pdf-compressor")
   }, [router])
 
   const warmLegalRoutes = () => {
     router.prefetch("/privacy")
     router.prefetch("/terms")
+  }
+
+  const warmToolRoutes = () => {
+    router.prefetch("/image-compressor")
+    router.prefetch("/pdf-compressor")
+    router.prefetch("/compress-image-to-100kb")
+    router.prefetch("/compress-pdf-to-1mb")
   }
 
   return (
@@ -36,7 +45,27 @@ export function Footer() {
             Private, browser-based file compression for images and PDFs.
           </p>
 
-          <div className="flex items-center gap-4 text-sm text-muted-foreground">
+          <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-muted-foreground">
+            <Link
+              href="/image-compressor"
+              prefetch
+              onMouseEnter={warmToolRoutes}
+              onTouchStart={warmToolRoutes}
+              onFocus={warmToolRoutes}
+              className="transition-colors hover:text-foreground"
+            >
+              Image Compressor
+            </Link>
+            <Link
+              href="/pdf-compressor"
+              prefetch
+              onMouseEnter={warmToolRoutes}
+              onTouchStart={warmToolRoutes}
+              onFocus={warmToolRoutes}
+              className="transition-colors hover:text-foreground"
+            >
+              PDF Compressor
+            </Link>
             <Link
               href="/privacy"
               prefetch

@@ -5,6 +5,7 @@ import { compressionLimits, parseCompressionRequest } from "@/lib/server/compres
 import { buildAttachmentDisposition, checkRateLimit } from "@/lib/server/security"
 
 export const runtime = "nodejs"
+export const maxDuration = 300
 
 export async function POST(request: Request) {
   const rateLimit = checkRateLimit(request, {
@@ -29,6 +30,7 @@ export async function POST(request: Request) {
     const formData = await request.formData()
     const { file, targetBytes } = parseCompressionRequest(formData, {
       allowedTypes: ["application/pdf"],
+      allowedExtensions: [".pdf"],
       maxFileBytes: compressionLimits.pdfUploadBytes,
       maxTargetBytes: compressionLimits.pdfTargetBytes,
     })

@@ -4,6 +4,7 @@ export function parseCompressionRequest(
   formData: FormData,
   opts: {
     allowedTypes: string[]
+    allowedExtensions?: string[]
     maxTargetBytes: number
     maxFileBytes: number
   }
@@ -15,7 +16,11 @@ export function parseCompressionRequest(
     throw new Error("Missing file")
   }
 
-  if (!opts.allowedTypes.includes(file.type)) {
+  const fileName = file.name.toLowerCase()
+  const hasAllowedType = opts.allowedTypes.includes(file.type)
+  const hasAllowedExtension = opts.allowedExtensions?.some((extension) => fileName.endsWith(extension)) ?? false
+
+  if (!hasAllowedType && !hasAllowedExtension) {
     throw new Error("Unsupported file type")
   }
 

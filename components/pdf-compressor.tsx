@@ -13,6 +13,9 @@ import { Switch } from "@/components/ui/switch"
 import { formatFileSize } from "@/lib/file-utils"
 
 const MAX_FILE_SIZE = 100 * 1024 * 1024 // 100MB
+const PAGE_COUNT_SCAN_LIMIT = 25 * 1024 * 1024 // Avoid mobile memory pressure on large PDFs.
+const CLIENT_FALLBACK_LIMIT = 25 * 1024 * 1024
+const PDF_REQUEST_TIMEOUT_MS = 300 * 1000
 const ACCEPTED_PDF_TYPES = {
   "application/pdf": [".pdf"],
 }
@@ -86,33 +89,66 @@ export function PdfCompressor() {
 
           return {
             ...f,
-            progress: f.progress >= 88 ? f.progress : Math.min(f.progress + 5, 88),
+            progress: f.progress >= 88 ? f.progress : Math.min(f.progress + 2, 88),
           }
         })
       )
-    }, 260)
+    }, 900)
   }
 
-  const compressPdfViaApi = async (file: File, targetBytes: number): Promise<{ blob: Blob; fileName: string }> => {
+  const compressPdfViaApi = async (
+    file: File,
+    targetBytes: number,
+    onUploadProgress: (progress: number) => void
+  ): Promise<{ blob: Blob; fileName: string }> => {
     const formData = new FormData()
     formData.append("file", file)
     formData.append("targetBytes", String(targetBytes))
 
-    const response = await fetch("/api/compress/pdf", {
-      method: "POST",
-      body: formData,
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest()
+      xhr.open("POST", "/api/compress/pdf")
+      xhr.responseType = "blob"
+      xhr.timeout = PDF_REQUEST_TIMEOUT_MS
+
+      xhr.upload.onprogress = (event) => {
+        if (!event.lengthComputable) {
+          return
+        }
+
+        onUploadProgress(Math.round((event.loaded / event.total) * 100))
+      }
+
+      xhr.onload = async () => {
+        if (xhr.status >= 200 && xhr.status < 300) {
+          const blob = xhr.response
+          resolve({
+            blob,
+            fileName:
+              xhr.getResponseHeader("x-output-filename") ??
+              `${file.name.replace(/\.pdf$/i, "")}_compressed.pdf`,
+          })
+          return
+        }
+
+        if (xhr.response instanceof Blob && xhr.response.type.includes("application/json")) {
+          const payload = await xhr.response
+            .text()
+            .then((text) => JSON.parse(text))
+            .catch(() => null)
+          reject(new Error(payload?.error ?? "Native PDF compression failed"))
+          return
+        }
+
+        reject(new Error("Native PDF compression failed"))
+      }
+
+      xhr.onerror = () => reject(new Error("PDF upload failed. Check that the phone and Mac are on the same Wi-Fi."))
+      xhr.ontimeout = () =>
+        reject(new Error("PDF upload took too long. Keep the phone near Wi-Fi and try again, or use a smaller PDF."))
+
+      xhr.send(formData)
     })
-
-    if (!response.ok) {
-      throw new Error("Native PDF compression failed")
-    }
-
-    const blob = await response.blob()
-    return {
-      blob,
-      fileName:
-        response.headers.get("x-output-filename") ?? `${file.name.replace(/\.pdf$/i, "")}_compressed.pdf`,
-    }
   }
 
   const canvasToJpegBytes = async (canvas: HTMLCanvasElement, quality: number): Promise<Uint8Array> => {
@@ -283,6 +319,16 @@ export function PdfCompressor() {
     const newFiles: PdfFile[] = []
 
     for (const file of acceptedFiles) {
+      if (file.size > PAGE_COUNT_SCAN_LIMIT) {
+        newFiles.push({
+          file,
+          id: `${file.name}-${Date.now()}-${Math.random()}`,
+          status: "idle",
+          progress: 0,
+        })
+        continue
+      }
+
       try {
         const arrayBuffer = await file.arrayBuffer()
         const pdfDoc = await PDFDocument.load(arrayBuffer, { ignoreEncryption: true })
@@ -348,7 +394,15 @@ export function PdfCompressor() {
           const serverProgress = startServerProgress(fileData.id)
 
           try {
-            const result = await compressPdfViaApi(fileData.file, targetBytes)
+            const result = await compressPdfViaApi(fileData.file, targetBytes, (uploadProgress) => {
+              setFiles((prev) =>
+                prev.map((f) =>
+                  f.id === fileData.id
+                    ? { ...f, progress: Math.max(f.progress, Math.min(65, 20 + Math.round(uploadProgress * 0.45))) }
+                    : f
+                )
+              )
+            })
             window.clearInterval(serverProgress)
             compressedBlob = result.blob
             compressedFileName = result.fileName
@@ -357,8 +411,13 @@ export function PdfCompressor() {
                 f.id === fileData.id ? { ...f, progress: 90, compressedFileName } : f
               )
             )
-          } catch {
+          } catch (apiError) {
             window.clearInterval(serverProgress)
+            if (fileData.file.size > CLIENT_FALLBACK_LIMIT) {
+              throw apiError instanceof Error
+                ? apiError
+                : new Error("Large PDF compression needs the server. Please retry once or choose a less aggressive target.")
+            }
             compressedBlob = await rebuildPdfNearTarget(fileData.file, targetBytes, (progress) => {
               setFiles((prev) =>
                 prev.map((f) =>
@@ -400,6 +459,8 @@ export function PdfCompressor() {
       } catch (err) {
         const errorMessage = String(err).includes("encrypted") || String(err).includes("password")
           ? "Password-protected PDFs are not supported."
+          : err instanceof Error && err.message
+          ? err.message
           : "Compression failed. Please try again."
 
         setFiles((prev) =>
@@ -534,45 +595,55 @@ export function PdfCompressor() {
                   </p>
                   
                   {/* Custom Size Input */}
-                  <div className="flex flex-col gap-2 sm:flex-row">
-                    <Input
-                      type="number"
-                      value={targetSizeInput}
-                      onChange={(e) => {
-                        resetProcessedFiles()
-                        setTargetSizeInput(e.target.value)
-                        const parsedValue = parseInt(e.target.value, 10)
-                        if (!Number.isNaN(parsedValue) && parsedValue > 0) {
+                  <div className="space-y-2">
+                    <Label className="text-xs font-medium text-muted-foreground">
+                      Custom target size - type your own number
+                    </Label>
+                    <div className="flex flex-col gap-2 sm:flex-row">
+                      <Input
+                        type="number"
+                        value={targetSizeInput}
+                        placeholder={targetUnit === "KB" ? "Example: 800" : "Example: 10"}
+                        aria-label="Enter custom PDF target size"
+                        onChange={(e) => {
+                          resetProcessedFiles()
+                          setTargetSizeInput(e.target.value)
+                          const parsedValue = parseInt(e.target.value, 10)
+                          if (!Number.isNaN(parsedValue) && parsedValue > 0) {
+                            setTargetSize(parsedValue)
+                          }
+                        }}
+                        onBlur={() => {
+                          const parsedValue = Math.max(1, parseInt(targetSizeInput, 10) || 1)
                           setTargetSize(parsedValue)
-                        }
-                      }}
-                      onBlur={() => {
-                        const parsedValue = Math.max(1, parseInt(targetSizeInput, 10) || 1)
-                        setTargetSize(parsedValue)
-                        setTargetSizeInput(String(parsedValue))
-                      }}
-                      className="flex-1"
-                      min={1}
-                      max={targetUnit === "KB" ? 102400 : 100}
-                    />
-                    <Select
-                      value={targetUnit}
-                      onValueChange={(v) => {
-                        resetProcessedFiles()
-                        const parsedValue = Math.max(1, parseInt(targetSizeInput, 10) || 1)
-                        setTargetSize(parsedValue)
-                        setTargetSizeInput(String(parsedValue))
-                        setTargetUnit(v as SizeUnit)
-                      }}
-                    >
-                      <SelectTrigger className="w-full sm:w-24">
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="KB">KB</SelectItem>
-                        <SelectItem value="MB">MB</SelectItem>
-                      </SelectContent>
-                    </Select>
+                          setTargetSizeInput(String(parsedValue))
+                        }}
+                        className="flex-1"
+                        min={1}
+                        max={targetUnit === "KB" ? 102400 : 100}
+                      />
+                      <Select
+                        value={targetUnit}
+                        onValueChange={(v) => {
+                          resetProcessedFiles()
+                          const parsedValue = Math.max(1, parseInt(targetSizeInput, 10) || 1)
+                          setTargetSize(parsedValue)
+                          setTargetSizeInput(String(parsedValue))
+                          setTargetUnit(v as SizeUnit)
+                        }}
+                      >
+                        <SelectTrigger className="w-full sm:w-24">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="KB">KB</SelectItem>
+                          <SelectItem value="MB">MB</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      Enter the size you want, then choose KB or MB. Example: type 800 with KB, or 10 with MB.
+                    </p>
                   </div>
 
                   {/* Quick Presets */}

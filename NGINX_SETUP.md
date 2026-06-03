@@ -111,12 +111,12 @@ For Docker deploys, make sure:
 
 Current config includes:
 
-- `client_max_body_size 100M`
-- `proxy_read_timeout 120s`
-- `proxy_send_timeout 120s`
+- `client_max_body_size 128M`
+- `proxy_read_timeout 300s`
+- `proxy_send_timeout 300s`
 - `proxy_connect_timeout 30s`
 
-These values fit the current image/PDF compression workflow.
+These values leave enough multipart overhead and processing time for PDFs up to 100MB.
 
 ## Logs
 

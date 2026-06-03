@@ -12,9 +12,22 @@ const siteUrl =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: 'PixlExpert',
-  title: 'PixlExpert - Image and PDF Compressor',
-  description: 'Compress images and PDFs online with a fast, privacy-first workflow. Reduce file size right in your browser.',
-  keywords: ['image compressor', 'pdf compressor', 'file size reducer', 'compress images', 'compress pdf', 'online compressor', 'free file compressor'],
+  title: {
+    default: 'PixlExpert - Image and PDF Compressor',
+    template: '%s',
+  },
+  description: 'Compress images and PDFs online with a fast, privacy-first workflow. Reduce file size to custom KB or MB targets.',
+  keywords: [
+    'image compressor',
+    'pdf compressor',
+    'compress image to 100kb',
+    'compress pdf to 1mb',
+    'file size reducer',
+    'compress images',
+    'compress pdf',
+    'online compressor',
+    'free file compressor',
+  ],
   authors: [{ name: 'PixlExpert' }],
   creator: 'PixlExpert',
   alternates: {
@@ -30,7 +43,7 @@ export const metadata: Metadata = {
   manifest: '/manifest.webmanifest',
   openGraph: {
     title: 'PixlExpert - Image and PDF Compressor',
-    description: 'Compress images and PDFs with a fast, privacy-first workflow directly in your browser.',
+    description: 'Compress images and PDFs with a fast, privacy-first workflow and custom size targets.',
     type: 'website',
     locale: 'en_IN',
     siteName: 'PixlExpert',
@@ -72,6 +85,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim()
+  const enableVercelAnalytics = process.env.NEXT_PUBLIC_SITE_URL?.includes('pixlexpert.com') ?? false
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -93,7 +107,7 @@ export default function RootLayout({
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
           />
         ) : null}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        {process.env.NODE_ENV === 'production' && enableVercelAnalytics ? <Analytics /> : null}
       </body>
     </html>
   )

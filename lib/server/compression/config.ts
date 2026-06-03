@@ -18,10 +18,10 @@ export const compressionConfig = {
   apiRateLimit: {
     windowMs: 60 * 1000,
     imageRequestsPerWindow: 20,
-    pdfRequestsPerWindow: 10,
+    pdfRequestsPerWindow: 6,
   },
   pdfCompression: {
-    totalTimeoutMs: 45 * 1000,
+    totalTimeoutMs: 20 * 1000,
     externalCommandTimeoutMs: 15 * 1000,
   },
   pdfBackendPreference: normalizePdfBackend(process.env.PDF_COMPRESSION_BACKEND),

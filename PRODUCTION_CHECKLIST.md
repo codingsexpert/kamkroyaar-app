@@ -38,9 +38,9 @@ If you use Nginx, Caddy, or another reverse proxy, add request body limits.
 ### Recommended Nginx settings
 
 ```nginx
-client_max_body_size 100M;
-proxy_read_timeout 120s;
-proxy_send_timeout 120s;
+client_max_body_size 128M;
+proxy_read_timeout 300s;
+proxy_send_timeout 300s;
 proxy_connect_timeout 30s;
 ```
 

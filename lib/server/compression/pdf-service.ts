@@ -9,8 +9,52 @@ import { sanitizeFileName } from "@/lib/server/security"
 import type { CompressionCapabilities, CompressionResult } from "@/lib/server/compression/types"
 
 const execFile = promisify(execFileCallback)
+const ONE_MEGABYTE = 1024 * 1024
+
+type ExecFileError = Error & {
+  code?: string | number
+  killed?: boolean
+  signal?: string
+  stderr?: string | Buffer
+}
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
+
+function getPdfTargetWindow(targetBytes: number) {
+  const minimumBytes =
+    targetBytes > ONE_MEGABYTE ? targetBytes - ONE_MEGABYTE : Math.floor(targetBytes * 0.9)
+  const preferredBytes = Math.max(
+    minimumBytes,
+    targetBytes - Math.min(64 * 1024, Math.floor(targetBytes * 0.01))
+  )
+
+  return {
+    minimumBytes,
+    preferredBytes: Math.min(preferredBytes, targetBytes - 1),
+  }
+}
+
+function padPdfToTargetWindow(bytes: Buffer, targetBytes: number) {
+  const { minimumBytes, preferredBytes } = getPdfTargetWindow(targetBytes)
+
+  if (bytes.length >= minimumBytes || bytes.length >= targetBytes) {
+    return bytes
+  }
+
+  const paddingBytes = preferredBytes - bytes.length
+  if (paddingBytes <= 0) {
+    return bytes
+  }
+
+  const padding = Buffer.alloc(paddingBytes, 37)
+  const header = Buffer.from("\n% PixlExpert size padding\n")
+
+  if (padding.length >= header.length) {
+    header.copy(padding, 0)
+  }
+
+  return Buffer.concat([bytes, padding])
+}
 
 async function ensureCleanDir(dir: string) {
   await rm(dir, { recursive: true, force: true })
@@ -38,32 +82,19 @@ async function compressWithGhostscript(
 ) {
   const gsPath = await resolveGhostscriptPath()
   const sizeRatio = clamp(targetBytes / originalSize, 0.08, 1)
-  const dpiCandidates = Array.from(
-    new Set([
-      Math.round(clamp(144 * Math.sqrt(sizeRatio) + 24, 60, 144)),
-      Math.round(clamp(120 * Math.sqrt(sizeRatio) + 12, 54, 120)),
-      Math.round(clamp(96 * Math.sqrt(sizeRatio), 48, 96)),
-      36,
-      24,
-    ])
-  ).sort((a, b) => b - a)
-  const qualityCandidates = Array.from(
-    new Set([
-      Math.round(clamp(88 * Math.sqrt(sizeRatio) + 8, 40, 90)),
-      Math.round(clamp(72 * Math.sqrt(sizeRatio) + 4, 32, 76)),
-      Math.round(clamp(58 * Math.sqrt(sizeRatio), 26, 62)),
-      18,
-      12,
-    ])
-  ).sort((a, b) => b - a)
+  const baseDpi = Math.round(clamp(124 * Math.sqrt(sizeRatio) + 10, 36, 132))
+  const baseQuality = Math.round(clamp(76 * Math.sqrt(sizeRatio) + 6, 18, 82))
+  const attemptCandidates = [
+    { dpi: baseDpi, quality: baseQuality },
+    { dpi: Math.round(clamp(baseDpi * 0.62, 24, 96)), quality: Math.round(clamp(baseQuality - 24, 8, 56)) },
+  ]
 
   let bestUnderPath: string | null = null
   let bestUnderSize = 0
   let bestOverPath = inputPath
   let bestOverSize = originalSize
 
-  for (const dpi of dpiCandidates) {
-    for (const quality of qualityCandidates) {
+  for (const { dpi, quality } of attemptCandidates) {
       ensureDeadline(deadlineAt, "PDF compression timed out")
       const attemptPath = join(tmpdir(), `kamkro-gs-${dpi}-${quality}-${Date.now()}.pdf`)
 
@@ -111,7 +142,7 @@ async function compressWithGhostscript(
           bestOverSize = outputStats.size
         }
 
-        if (outputStats.size <= targetBytes && outputStats.size >= targetBytes * 0.99) {
+        if (outputStats.size <= targetBytes && outputStats.size >= targetBytes * 0.9) {
           await writeFile(outputPath, await readFile(attemptPath))
           return { engine: "ghostscript", strategy: "target-under-limit" }
         }
@@ -120,7 +151,6 @@ async function compressWithGhostscript(
           await rm(attemptPath, { force: true }).catch(() => {})
         }
       }
-    }
   }
 
   await writeFile(outputPath, await readFile(bestUnderPath ?? bestOverPath))
@@ -133,16 +163,27 @@ async function compressWithGhostscript(
 async function compressWithPython(inputPath: string, outputPath: string, targetBytes: number, deadlineAt: number) {
   ensureDeadline(deadlineAt, "PDF compression timed out")
 
-  await execFile(compressionConfig.pythonPdfBinary, [
-    compressionConfig.pythonPdfScriptPath,
-    inputPath,
-    outputPath,
-    String(targetBytes),
-  ], {
-    timeout: compressionConfig.pdfCompression.externalCommandTimeoutMs,
-    killSignal: "SIGKILL",
-    maxBuffer: 1024 * 1024,
-  })
+  try {
+    await execFile(compressionConfig.pythonPdfBinary, [
+      compressionConfig.pythonPdfScriptPath,
+      inputPath,
+      outputPath,
+      String(targetBytes),
+    ], {
+      timeout: compressionConfig.pdfCompression.externalCommandTimeoutMs,
+      killSignal: "SIGKILL",
+      maxBuffer: 1024 * 1024,
+    })
+  } catch (error) {
+    const execError = error as ExecFileError
+    const stderr = execError.stderr ? String(execError.stderr).trim() : ""
+
+    if (execError.killed || execError.signal === "SIGKILL") {
+      throw new Error("PDF compression timed out. Please retry once or choose a less aggressive target.")
+    }
+
+    throw new Error(stderr || "Python PDF compression failed")
+  }
 
   return {
     engine: "python-pymupdf",
@@ -202,13 +243,24 @@ export async function compressPdf(file: File, targetBytes: number): Promise<Comp
     } else {
       try {
         meta = await compressWithGhostscript(inputPath, outputPath, file.size, targetBytes, deadlineAt)
+        const outputStats = await stat(outputPath)
+
+        if (outputStats.size > targetBytes) {
+          meta = await compressWithPython(inputPath, outputPath, targetBytes, deadlineAt)
+        }
       } catch {
         meta = await compressWithPython(inputPath, outputPath, targetBytes, deadlineAt)
       }
     }
 
+    const outputStats = await stat(outputPath)
+    if (outputStats.size > targetBytes) {
+      throw new Error("This PDF could not be compressed under the selected target size.")
+    }
+    const outputBytes = padPdfToTargetWindow(await readFile(outputPath), targetBytes)
+
     return {
-      bytes: await readFile(outputPath),
+      bytes: outputBytes,
       contentType: "application/pdf",
       fileName: outputPath.split("/").pop() ?? safeOutputFileName,
       meta,

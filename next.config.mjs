@@ -1,4 +1,9 @@
+import { dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
 /** @type {import('next').NextConfig} */
+const projectRoot = dirname(fileURLToPath(import.meta.url))
+
 const contentSecurityPolicy = [
   "default-src 'self'",
   "img-src 'self' data: blob: https:",
@@ -12,14 +17,14 @@ const contentSecurityPolicy = [
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
-  ...(process.env.NEXT_PUBLIC_SITE_URL?.startsWith('https://') ? 
-["upgrade-insecure-requests"] : []),
-
-
+].join("; ")
 
 const nextConfig = {
   allowedDevOrigins: ['192.168.31.108'],
   poweredByHeader: false,
+  turbopack: {
+    root: projectRoot,
+  },
   images: {
     unoptimized: true,
   },
