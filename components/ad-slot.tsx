@@ -45,15 +45,14 @@ export function AdSlot({
       aria-label={label}
       className={cn(contained ? "container mx-auto px-4" : "w-full" , className)}
     >
-      <div className="dark-glass-panel rounded-[1.45rem] border border-border/70 bg-card/70 px-4 py-3 shadow-[0_24px_70px_-42px_rgba(22,34,24,0.18)] backdrop-blur dark:border-white/10 dark:bg-white/5 md:px-4.5">
-        <div className="mb-2 flex items-center justify-between gap-3">
-          <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-muted-foreground">
-            {label}
-          </span>
-          <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground/80">
-            Ad Space
-          </span>
-        </div>
+      <div className="dark-glass-panel rounded-[1.45rem] border border-border/50 bg-card/55 px-3 py-2 shadow-[0_24px_70px_-48px_rgba(22,34,24,0.16)] backdrop-blur dark:border-white/10 dark:bg-white/5 md:px-3.5">
+        {isConfigured ? (
+          <div className="mb-2 flex items-center justify-between gap-3">
+            <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-muted-foreground">
+              {label}
+            </span>
+          </div>
+        ) : null}
 
         {isConfigured ? (
           <ins
@@ -67,11 +66,12 @@ export function AdSlot({
         ) : (
           <div
             className={cn(
-              "flex w-full items-center justify-center rounded-2xl border border-dashed border-border/70 bg-muted/35 px-4 text-center text-sm text-muted-foreground dark:border-white/10 dark:bg-white/4",
+              "w-full overflow-hidden rounded-2xl border border-border/35 bg-gradient-to-r from-muted/25 via-background/50 to-muted/25 opacity-70 dark:border-white/8 dark:from-white/5 dark:via-white/8 dark:to-white/5",
               minHeightClassName
             )}
+            aria-hidden="true"
           >
-            Ad slot scaffold ready. Baad me AdSense client aur slot ID add karte hi yahan ad render hogi.
+            <div className="h-full min-h-[inherit] w-full animate-pulse bg-[linear-gradient(110deg,transparent,rgba(255,255,255,0.32),transparent)] dark:bg-[linear-gradient(110deg,transparent,rgba(255,255,255,0.09),transparent)]" />
           </div>
         )}
       </div>
