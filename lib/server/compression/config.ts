@@ -10,6 +10,11 @@ const normalizePdfBackend = (value: string | undefined): PdfBackendPreference =>
   return "auto"
 }
 
+const readPositiveInteger = (value: string | undefined, fallback: number) => {
+  const parsed = Number(value)
+  return Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : fallback
+}
+
 export const compressionConfig = {
   maxImageUploadBytes: 10 * 1024 * 1024,
   maxPdfUploadBytes: 100 * 1024 * 1024,
@@ -21,8 +26,8 @@ export const compressionConfig = {
     pdfRequestsPerWindow: 6,
   },
   pdfCompression: {
-    totalTimeoutMs: 20 * 1000,
-    externalCommandTimeoutMs: 15 * 1000,
+    totalTimeoutMs: readPositiveInteger(process.env.PDF_TOTAL_TIMEOUT_MS, 240 * 1000),
+    externalCommandTimeoutMs: readPositiveInteger(process.env.PDF_COMMAND_TIMEOUT_MS, 120 * 1000),
   },
   pdfBackendPreference: normalizePdfBackend(process.env.PDF_COMPRESSION_BACKEND),
   pythonPdfBinary:

@@ -11,6 +11,8 @@ services:
       NODE_ENV: production
       NEXT_PUBLIC_SITE_URL: http://localhost:3000
       PDF_COMPRESSION_BACKEND: auto
+      PDF_TOTAL_TIMEOUT_MS: 240000
+      PDF_COMMAND_TIMEOUT_MS: 120000
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]

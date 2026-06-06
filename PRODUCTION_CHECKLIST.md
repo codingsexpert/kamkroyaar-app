@@ -46,6 +46,13 @@ proxy_connect_timeout 30s;
 
 Use `100M` only because the PDF workflow currently allows large files. If you later lower the product limit, lower this too.
 
+Keep PDF server timeouts aligned with the reverse proxy:
+
+```env
+PDF_TOTAL_TIMEOUT_MS=240000
+PDF_COMMAND_TIMEOUT_MS=120000
+```
+
 ## HTTPS and Domain
 
 1. Use HTTPS only.

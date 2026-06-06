@@ -20,6 +20,15 @@ type ExecFileError = Error & {
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
 
+function getRemainingCommandTimeout(deadlineAt: number) {
+  const remainingMs = deadlineAt - Date.now() - 500
+
+  return Math.max(
+    1_000,
+    Math.min(compressionConfig.pdfCompression.externalCommandTimeoutMs, remainingMs)
+  )
+}
+
 function getPdfTargetWindow(targetBytes: number) {
   const minimumBytes =
     targetBytes > ONE_MEGABYTE ? targetBytes - ONE_MEGABYTE : Math.floor(targetBytes * 0.9)
@@ -126,7 +135,7 @@ async function compressWithGhostscript(
           `-sOutputFile=${attemptPath}`,
           inputPath,
         ], {
-          timeout: compressionConfig.pdfCompression.externalCommandTimeoutMs,
+          timeout: getRemainingCommandTimeout(deadlineAt),
           killSignal: "SIGKILL",
           maxBuffer: 1024 * 1024,
         })
@@ -170,7 +179,7 @@ async function compressWithPython(inputPath: string, outputPath: string, targetB
       outputPath,
       String(targetBytes),
     ], {
-      timeout: compressionConfig.pdfCompression.externalCommandTimeoutMs,
+      timeout: getRemainingCommandTimeout(deadlineAt),
       killSignal: "SIGKILL",
       maxBuffer: 1024 * 1024,
     })
