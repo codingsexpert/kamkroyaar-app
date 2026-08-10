@@ -1,83 +1,46 @@
+import type { Metadata } from "next"
 import { Header } from "@/components/header"
 import { HeroSection } from "@/components/hero-section"
-import { AdSlot } from "@/components/ad-slot"
+import { ToolsGrid } from "@/components/tools-grid"
 import { FeaturesSection } from "@/components/features-section"
 import { HowItWorksSection } from "@/components/how-it-works-section"
 import { FaqSection } from "@/components/faq-section"
 import { ContactSection } from "@/components/contact-section"
 import { Footer } from "@/components/footer"
-import { cn } from "@/lib/utils"
+
+export const metadata: Metadata = {
+  title: "PixlExpert - Free In-Browser PDF & Media Suite | SSC Resizer & Image Tools",
+  description:
+    "Compress images to target KB, resize SSC exam photos (35KB/15KB), sign PDFs, watermark, merge, split, and edit files 100% in browser with 0% data uploaded.",
+}
 
 export default function Home() {
-  const primaryAdSlot = process.env.NEXT_PUBLIC_AD_SLOT_PRIMARY
-  const leftRailAdSlot = process.env.NEXT_PUBLIC_AD_SLOT_LEFT_RAIL
-  const rightRailAdSlot = process.env.NEXT_PUBLIC_AD_SLOT_RIGHT_RAIL
-  const mobileInlineAdSlot = process.env.NEXT_PUBLIC_AD_SLOT_MOBILE_INLINE
-  const hasDesktopAds = Boolean(leftRailAdSlot || rightRailAdSlot)
-
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-transparent overflow-x-hidden w-full max-w-full">
+      {/* Section 1: Sticky Mega Navigation Header */}
       <Header />
-      {primaryAdSlot ? (
-        <AdSlot
-          slotId={primaryAdSlot}
-          label="Sponsored"
-          className="pt-4"
-          minHeightClassName="min-h-[74px] md:min-h-[86px]"
-        />
-      ) : null}
-      <main className="flex-1">
-        <div
-          className={cn(
-            "mx-auto w-full max-w-[1760px]",
-            hasDesktopAds && "xl:grid xl:grid-cols-[200px_minmax(0,1fr)_200px] xl:gap-6 xl:px-4"
-          )}
-        >
-          {hasDesktopAds ? (
-            <aside className="hidden xl:block">
-              {leftRailAdSlot ? (
-                <AdSlot
-                  slotId={leftRailAdSlot}
-                  label="Sponsored"
-                  contained={false}
-                  className="sticky top-24 pt-6"
-                  minHeightClassName="min-h-[520px]"
-                />
-              ) : null}
-            </aside>
-          ) : null}
 
-          <div className="min-w-0">
-            <HeroSection />
-            <FeaturesSection />
-            <HowItWorksSection />
-            {mobileInlineAdSlot ? (
-              <AdSlot
-                slotId={mobileInlineAdSlot}
-                label="Recommended"
-                className="py-4 xl:hidden"
-                minHeightClassName="min-h-[76px] sm:min-h-[86px]"
-              />
-            ) : null}
-            <FaqSection />
-            <ContactSection />
-          </div>
+      <main className="flex-1 space-y-4 md:space-y-8 overflow-x-hidden w-full max-w-full">
+        {/* Section 2: Clean Multi-Gradient Hero Banner */}
+        <HeroSection />
 
-          {hasDesktopAds ? (
-            <aside className="hidden xl:block">
-              {rightRailAdSlot ? (
-                <AdSlot
-                  slotId={rightRailAdSlot}
-                  label="Sponsored"
-                  contained={false}
-                  className="sticky top-24 pt-6"
-                  minHeightClassName="min-h-[520px]"
-                />
-              ) : null}
-            </aside>
-          ) : null}
-        </div>
+        {/* Section 3: 16 Spectrum Tools Grid */}
+        <ToolsGrid />
+
+        {/* Section 4: Bento Grid Features & Live Trust Counter */}
+        <FeaturesSection />
+
+        {/* Section 5: How It Works 3-Step Guide */}
+        <HowItWorksSection />
+
+        {/* Section 6: FAQ Accordion */}
+        <FaqSection />
+
+        {/* Section 7: Developer Bio & Contact Form Card */}
+        <ContactSection />
       </main>
+
+      {/* Section 8: Colored Brand Badges Footer */}
       <Footer />
     </div>
   )

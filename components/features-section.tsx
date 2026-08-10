@@ -1,121 +1,94 @@
-import { Zap, Shield, Smartphone, Globe, Clock, HardDrive } from "lucide-react"
-import { Card, CardContent } from "@/components/ui/card"
+"use client"
 
-const features = [
-  {
-    icon: Shield,
-    title: "100% Private",
-    description: "Your files are processed in the browser, so nothing is uploaded during the normal workflow.",
-  },
-  {
-    icon: Zap,
-    title: "Super Fast",
-    description: "Get results quickly with a fast compression flow and minimal waiting.",
-  },
-  {
-    icon: Smartphone,
-    title: "Works Everywhere",
-    description: "Built to work smoothly across desktop, mobile, and tablet devices.",
-  },
-  {
-    icon: Globe,
-    title: "No Sign Up",
-    description: "No account setup, no login, and no extra steps before you get started.",
-  },
-  {
-    icon: Clock,
-    title: "Unlimited Use",
-    description: "Compress files whenever you need to, with no usage cap built into the tool.",
-  },
-  {
-    icon: HardDrive,
-    title: "Custom Size",
-    description: "Set a custom size target in KB or MB for more control over the output.",
-  },
-  {
-    icon: Shield,
-    title: "Browser Processing",
-    description: "Browser-based processing helps keep the workflow private and lightweight.",
-  },
-  {
-    icon: Zap,
-    title: "Quick Results",
-    description: "Fast turnaround for both images and PDFs without unnecessary delays.",
-  },
-  {
-    icon: Smartphone,
-    title: "Mobile Friendly",
-    description: "Upload, compress, and download comfortably even on smaller screens.",
-  },
-  {
-    icon: Globe,
-    title: "Instant Access",
-    description: "No app install required. Open the site and start compressing right away.",
-  },
-  {
-    icon: Clock,
-    title: "Use Anytime",
-    description: "Use it whenever you need, without worrying about schedules or quotas.",
-  },
-  {
-    icon: HardDrive,
-    title: "Better Control",
-    description: "Target size and quality options give you more practical control over the result.",
-  },
-]
-
-const marqueeRows = [features.slice(0, 6), features.slice(6, 12)]
+import { ShieldCheck, Zap, CheckCircle2, Sparkles } from "lucide-react"
 
 export function FeaturesSection() {
   return (
-    <section id="features" className="border-t border-border bg-muted/30 py-16 dark:border-white/8 dark:bg-white/3 md:py-24">
-      <div className="container mx-auto px-4">
-        <div className="mx-auto max-w-2xl text-center">
-          <div className="mx-auto inline-flex items-center rounded-full border border-border/70 bg-card/80 px-3 py-1 text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground shadow-sm dark:border-white/10 dark:bg-white/6 dark:text-foreground/72">
-            Why it works
+    <section className="py-10 md:py-16 relative overflow-hidden bg-gradient-to-b from-[#eef2ff]/60 via-[#f0f9ff]/60 via-[#fdf2f8]/60 to-[#f5f3ff]/60 dark:from-background dark:to-background">
+      <div className="container mx-auto px-4 max-w-4xl">
+        {/* Top Header (Exact match to user screenshot) */}
+        <div className="text-center space-y-3 mb-8">
+          {/* Pill Badge */}
+          <div className="mx-auto inline-flex items-center gap-1.5 rounded-full border border-purple-300/80 bg-purple-100/90 dark:bg-purple-900/30 dark:border-purple-700/50 px-4 py-1.5 text-xs font-black uppercase tracking-wider text-purple-700 dark:text-purple-300 shadow-2xs">
+            <Sparkles className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400" />
+            <span>WHY PIXLEXPERT</span>
           </div>
-          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
-            Why Choose <span className="text-primary">PixlExpert</span>?
+
+          {/* Headline */}
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
+            Built for{" "}
+            <span className="bg-gradient-to-r from-purple-600 via-pink-500 to-rose-500 bg-clip-text text-transparent">
+              Maximum Privacy &amp; Speed
+            </span>
           </h2>
-          <p className="mt-4 text-muted-foreground">
-            Simple, fast, and private file compression without extra friction.
+
+          {/* Subtitle */}
+          <p className="mx-auto max-w-lg text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
+            Unlike cloud-based tools that upload your private files, PixlExpert processes everything 100% inside your device browser.
           </p>
         </div>
 
-        <div className="dark-glass-panel mt-12 bg-card/40 p-4 shadow-[0_24px_70px_-42px_rgba(22,34,24,0.22)] backdrop-blur dark:bg-white/4 dark:shadow-[0_34px_80px_-48px_rgba(0,0,0,0.82)] md:p-5">
-          <div className="space-y-4 overflow-hidden">
-          {marqueeRows.map((row, rowIndex) => (
-            <div key={rowIndex} className="relative overflow-hidden">
-              <div
-                className={`flex w-max gap-4 will-change-transform ${
-                  rowIndex === 0 ? "animate-marquee-left" : "animate-marquee-right"
-                }`}
-              >
-                {[0, 1].map((groupIndex) => (
-                  <div key={groupIndex} className="flex gap-4">
-                    {row.map((feature, featureIndex) => (
-                      <Card
-                        key={`${rowIndex}-${groupIndex}-${feature.title}-${featureIndex}`}
-                        className="interactive-touch dark-glass-panel w-[180px] flex-shrink-0 border-border/60 bg-card/90 shadow-sm backdrop-blur transition-all hover:-translate-y-1 hover:shadow-md active:border-primary/40 active:bg-primary/5 dark:border-white/10 dark:bg-white/7 dark:hover:bg-white/9 dark:hover:shadow-[0_20px_44px_-28px_rgba(0,0,0,0.78)] md:w-[200px]"
-                      >
-                        <CardContent className="p-3.5">
-                          <div className="mb-2.5 flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10">
-                            <feature.icon className="h-4.5 w-4.5 text-primary" />
-                          </div>
-                          <h3 className="text-sm font-semibold">{feature.title}</h3>
-                          <p className="mt-1 text-[11px] leading-4.5 text-muted-foreground">
-                            {feature.description}
-                          </p>
-                        </CardContent>
-                      </Card>
-                    ))}
-                  </div>
-                ))}
+        {/* 3 Ultra-Modern Liquid Glass Feature Cards */}
+        <div className="space-y-4">
+          {/* Card 1: 100% Client-Side */}
+          <div className="group rounded-[1.75rem] border border-emerald-500/30 bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-cyan-500/10 dark:from-emerald-950/40 dark:via-teal-950/40 dark:to-cyan-950/40 p-4 sm:p-5 shadow-lg shadow-emerald-500/5 hover:border-emerald-500/60 hover:shadow-xl hover:shadow-emerald-500/10 backdrop-blur-xl flex items-center justify-between gap-4 transition-all duration-300">
+            <div className="flex items-center gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr from-emerald-500 via-teal-500 to-cyan-500 text-white shadow-md shadow-emerald-500/20 ring-4 ring-emerald-500/15 group-hover:scale-105 transition-transform duration-300">
+                <ShieldCheck className="h-6 w-6" />
               </div>
-              <div className="pointer-events-none absolute inset-y-0 left-0 w-14 bg-gradient-to-r from-muted/70 to-transparent dark:from-background" />
-              <div className="pointer-events-none absolute inset-y-0 right-0 w-14 bg-gradient-to-l from-muted/70 to-transparent dark:from-background" />
+              <div>
+                <h3 className="text-base sm:text-lg font-extrabold text-foreground group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                  100% Client-Side
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground font-medium mt-0.5">
+                  0 Bytes uploaded to external servers
+                </p>
+              </div>
             </div>
-          ))}
+            <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-300 shrink-0">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              Zero Upload
+            </span>
+          </div>
+
+          {/* Card 2: Instant WASM Speed */}
+          <div className="group rounded-[1.75rem] border border-sky-500/30 bg-gradient-to-r from-sky-500/10 via-blue-500/10 to-indigo-500/10 dark:from-sky-950/40 dark:via-blue-950/40 dark:to-indigo-950/40 p-4 sm:p-5 shadow-lg shadow-sky-500/5 hover:border-sky-500/60 hover:shadow-xl hover:shadow-sky-500/10 backdrop-blur-xl flex items-center justify-between gap-4 transition-all duration-300">
+            <div className="flex items-center gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr from-sky-500 via-blue-500 to-indigo-500 text-white shadow-md shadow-sky-500/20 ring-4 ring-sky-500/15 group-hover:scale-105 transition-transform duration-300">
+                <Zap className="h-6 w-6" />
+              </div>
+              <div>
+                <h3 className="text-base sm:text-lg font-extrabold text-foreground group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+                  Instant WASM Speed
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground font-medium mt-0.5">
+                  Sub-second WebAssembly processing
+                </p>
+              </div>
+            </div>
+            <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-sky-500/15 border border-sky-500/30 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-sky-600 dark:text-sky-300 shrink-0">
+              ⚡ Ultra Fast
+            </span>
+          </div>
+
+          {/* Card 3: Govt Portal Ready */}
+          <div className="group rounded-[1.75rem] border border-purple-500/30 bg-gradient-to-r from-purple-500/10 via-pink-500/10 to-rose-500/10 dark:from-purple-950/40 dark:via-pink-950/40 dark:to-rose-950/40 p-4 sm:p-5 shadow-lg shadow-purple-500/5 hover:border-purple-500/60 hover:shadow-xl hover:shadow-purple-500/10 backdrop-blur-xl flex items-center justify-between gap-4 transition-all duration-300">
+            <div className="flex items-center gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr from-purple-500 via-pink-500 to-rose-500 text-white shadow-md shadow-purple-500/20 ring-4 ring-purple-500/15 group-hover:scale-105 transition-transform duration-300">
+                <CheckCircle2 className="h-6 w-6" />
+              </div>
+              <div>
+                <h3 className="text-base sm:text-lg font-extrabold text-foreground group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+                  Govt Portal Ready
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground font-medium mt-0.5">
+                  SSC, UPSC, IBPS &amp; Passport presets
+                </p>
+              </div>
+            </div>
+            <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-purple-500/15 border border-purple-500/30 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-purple-600 dark:text-purple-300 shrink-0">
+              Official Specs
+            </span>
           </div>
         </div>
       </div>

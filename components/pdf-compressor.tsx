@@ -14,7 +14,7 @@ import { formatFileSize } from "@/lib/file-utils"
 
 const MAX_FILE_SIZE = 100 * 1024 * 1024 // 100MB
 const PAGE_COUNT_SCAN_LIMIT = 25 * 1024 * 1024 // Avoid mobile memory pressure on large PDFs.
-const CLIENT_FALLBACK_LIMIT = 25 * 1024 * 1024
+const CLIENT_FALLBACK_LIMIT = 100 * 1024 * 1024 // Match server limit — always try client fallback
 const PDF_REQUEST_TIMEOUT_MS = 300 * 1000
 const ACCEPTED_PDF_TYPES = {
   "application/pdf": [".pdf"],
@@ -143,9 +143,9 @@ export function PdfCompressor() {
         reject(new Error("Native PDF compression failed"))
       }
 
-      xhr.onerror = () => reject(new Error("PDF upload failed. Check that the phone and Mac are on the same Wi-Fi."))
+      xhr.onerror = () => reject(new Error("Upload failed. Please check your internet connection and try again."))
       xhr.ontimeout = () =>
-        reject(new Error("PDF upload took too long. Keep the phone near Wi-Fi and try again, or use a smaller PDF."))
+        reject(new Error("Upload timed out. Large PDFs can take a minute — please try again on a fast connection."))
 
       xhr.send(formData)
     })
@@ -413,10 +413,14 @@ export function PdfCompressor() {
             )
           } catch (apiError) {
             window.clearInterval(serverProgress)
+            // For all PDF sizes: if server compression fails, try client-side PDF.js rebuild
+            // (works well for text/vector PDFs; image-heavy PDFs need server)
             if (fileData.file.size > CLIENT_FALLBACK_LIMIT) {
+              // This should never be reached since CLIENT_FALLBACK_LIMIT = MAX_FILE_SIZE
+              // but just in case — surface the real server error
               throw apiError instanceof Error
                 ? apiError
-                : new Error("Large PDF compression needs the server. Please retry once or choose a less aggressive target.")
+                : new Error("Server compression failed for this large PDF. Please try again or reduce target size.")
             }
             compressedBlob = await rebuildPdfNearTarget(fileData.file, targetBytes, (progress) => {
               setFiles((prev) =>

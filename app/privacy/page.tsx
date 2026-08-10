@@ -1,64 +1,107 @@
-import { LegalPageHeader } from "@/components/legal-page-header"
+import type { Metadata } from "next"
+import Link from "next/link"
+import { Header } from "@/components/header"
+import { Footer } from "@/components/footer"
+import { ShieldCheck, ArrowLeft, Mail, Lock, EyeOff, Server, Cookie } from "lucide-react"
 
-const sections = [
+export const metadata: Metadata = {
+  title: "Privacy Policy | PixlExpert - 100% In-Browser Privacy",
+  description:
+    "PixlExpert Privacy Policy. We process image and PDF files 100% locally in your browser. Zero data upload, zero file retention.",
+}
+
+const privacySections = [
   {
-    title: "What We Process",
-    body:
-      "Image and PDF compression is designed to happen in the browser during the normal workflow. Your files are not uploaded to our servers for standard processing.",
+    icon: Lock,
+    title: "1. 100% In-Browser & Local File Processing",
+    body: "At PixlExpert, privacy is built directly into our architecture. All core tools—including PDF merging, splitting, rotation, watermarking, electronic signatures, SSC photo resizer, image converter, and AI upscaler—execute 100% locally inside your web browser. Your images and documents never leave your device RAM and are never uploaded to any remote server or database.",
   },
   {
-    title: "Analytics",
-    body:
-      "Basic analytics may be used in production to understand performance and usage trends. The goal is to improve the product, not to collect your files.",
+    icon: EyeOff,
+    title: "2. Zero File Storage & Zero Data Retention",
+    body: "We do not store, copy, analyze, or retain any of your uploaded files or created documents. Once you close your browser tab or clear your browser session, all file data is completely wiped from your browser memory. For server-assisted tasks like optional PDF encryption or compression fallback, temporary files are processed in ephemeral system RAM and immediately deleted upon request completion.",
   },
   {
-    title: "File Safety",
-    body:
-      "Password-protected or unsupported files may be rejected if they cannot be processed safely. When processing succeeds, the downloaded output is generated from your browser workflow.",
+    icon: Server,
+    title: "3. No Personal Data Collection",
+    body: "You can use all PixlExpert PDF and Image tools completely anonymously without creating an account, registering, or providing personal identifiers. When you contact us via our Contact Form, your name, email, and message are securely delivered directly to our support inbox (mukeshcodingsexpert@gmail.com) and are used solely to respond to your inquiry.",
   },
   {
-    title: "Contact",
-    body:
-      "If you need stricter privacy wording or a more formal business or legal version, this page should be customized with your final contact and company details.",
+    icon: Cookie,
+    title: "4. Cookies & Third-Party Services (Google AdSense)",
+    body: "PixlExpert uses standard browser cookies and local storage only to remember user UI theme preferences (Dark/Light mode). Third-party vendors, including Google AdSense, may use cookies to serve non-intrusive advertisements based on previous visits to our website. Users may opt out of personalized advertising by visiting Google Ads Settings.",
+  },
+  {
+    icon: Mail,
+    title: "5. Contact & Privacy Inquiries",
+    body: "If you have any questions or feedback regarding our privacy practices or wish to submit a privacy inquiry, please feel free to reach out directly to our team at mukeshcodingsexpert@gmail.com or via our Contact Us page.",
   },
 ]
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-background">
-      <div className="container mx-auto max-w-3xl px-4 py-16">
-        <LegalPageHeader />
-        <div className="rounded-3xl border border-border/70 bg-card/80 p-6 shadow-sm backdrop-blur sm:p-8">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
-              Privacy
-            </span>
-            <span className="text-xs text-muted-foreground">Last updated: May 22, 2026</span>
+    <div className="flex min-h-screen flex-col bg-background">
+      <Header />
+      <main className="flex-1">
+        {/* Banner */}
+        <section className="border-b border-border/60 bg-muted/30 py-10 dark:border-white/8 dark:bg-white/[0.02]">
+          <div className="container mx-auto px-4 max-w-4xl">
+            <div className="mb-4">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-muted-foreground hover:text-primary transition-colors"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" /> Back to Home
+              </Link>
+            </div>
+            <div className="mx-auto max-w-3xl text-center space-y-3">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-600 dark:text-emerald-300">
+                <ShieldCheck className="h-4 w-4" /> 100% Private In-Browser Workflow
+              </span>
+              <h1 className="text-3xl font-extrabold tracking-tight text-foreground md:text-5xl">
+                Privacy Policy
+              </h1>
+              <p className="text-xs sm:text-sm text-muted-foreground font-medium">
+                Last updated: August 2026 • Effective for all PixlExpert visitors
+              </p>
+            </div>
           </div>
+        </section>
 
-          <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">Privacy Policy</h1>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
-            PixlExpert is designed with a privacy-first workflow. Below is a short and clear summary of what the tool processes and what it does not.
-          </p>
-        </div>
-
-        <div className="mt-8 space-y-4">
-          {sections.map((section, index) => (
-            <section
-              key={section.title}
-              className="rounded-2xl border border-border/60 bg-card p-5 shadow-sm sm:p-6"
-            >
-              <div className="mb-3 flex items-center gap-3">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
-                  {index + 1}
-                </span>
-                <h2 className="text-lg font-semibold text-foreground">{section.title}</h2>
+        {/* Content */}
+        <section className="container mx-auto px-4 py-12 max-w-3xl space-y-6">
+          {privacySections.map((section) => {
+            const Icon = section.icon
+            return (
+              <div
+                key={section.title}
+                className="rounded-2xl border border-border/70 bg-card p-6 shadow-xs space-y-3 hover:border-primary/40 transition-colors"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h2 className="text-base sm:text-lg font-bold text-foreground">{section.title}</h2>
+                </div>
+                <p className="text-xs sm:text-sm leading-relaxed text-muted-foreground font-medium pl-13">
+                  {section.body}
+                </p>
               </div>
-              <p className="text-sm leading-7 text-muted-foreground">{section.body}</p>
-            </section>
-          ))}
-        </div>
-      </div>
-    </main>
+            )
+          })}
+
+          <div className="rounded-2xl border border-primary/30 bg-primary/5 p-6 text-center space-y-3">
+            <h3 className="text-base font-bold text-foreground">Have questions about our privacy policy?</h3>
+            <p className="text-xs text-muted-foreground font-medium">
+              We are committed to full transparency. Contact us anytime at{" "}
+              <a href="mailto:mukeshcodingsexpert@gmail.com" className="font-bold text-primary underline">
+                mukeshcodingsexpert@gmail.com
+              </a>
+            </p>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
   )
 }

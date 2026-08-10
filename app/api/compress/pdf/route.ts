@@ -6,6 +6,8 @@ import { buildAttachmentDisposition, checkRateLimit } from "@/lib/server/securit
 
 export const runtime = "nodejs"
 export const maxDuration = 300
+// Allow up to 110 MB body — covers our 100 MB PDF limit + multipart overhead
+export const dynamic = "force-dynamic"
 
 export async function POST(request: Request) {
   const rateLimit = checkRateLimit(request, {

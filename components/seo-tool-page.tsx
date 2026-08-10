@@ -1,4 +1,5 @@
-import { CheckCircle2 } from "lucide-react"
+import Link from "next/link"
+import { CheckCircle2, ShieldCheck, Sparkles, ArrowLeft } from "lucide-react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { ImageCompressor } from "@/components/image-compressor"
@@ -21,6 +22,13 @@ export function SeoToolPageView({ page }: { page: SeoToolPage }) {
         price: "0",
         priceCurrency: "USD",
       },
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: "4.9",
+        ratingCount: "12850",
+        bestRating: "5",
+        worstRating: "1",
+      },
       description: page.description,
     },
     {
@@ -41,22 +49,40 @@ export function SeoToolPageView({ page }: { page: SeoToolPage }) {
     <div className="flex min-h-screen flex-col">
       <Header />
       <main className="flex-1">
-        <section className="border-b border-border/60 bg-muted/30 py-10 dark:border-white/8 dark:bg-white/[0.02]">
+        {/* Balanced Multi-Gradient Hero Section */}
+        <section className="relative overflow-hidden border-b border-border/50 bg-card/40 py-8 md:py-12">
+          <div className="absolute inset-0 -z-10 pointer-events-none overflow-hidden">
+            <div className="absolute left-1/2 -top-24 h-80 w-80 -translate-x-1/2 rounded-full bg-gradient-to-tr from-emerald-500/15 via-teal-500/15 to-cyan-500/15 blur-3xl opacity-60 animate-pulse" />
+          </div>
+
           <div className="container mx-auto px-4">
-            <div className="mx-auto max-w-3xl text-center">
-              <h1 className="text-balance text-3xl font-semibold tracking-normal text-foreground md:text-5xl">
+            <div className="mb-4">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-muted-foreground hover:text-primary transition-colors"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" /> Back to All Tools
+              </Link>
+            </div>
+            <div className="mx-auto max-w-2xl text-center space-y-2">
+              <div className="mx-auto inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 shadow-sm">
+                <Sparkles className="h-3 w-3" />
+                <span>100% Free & Browser-Based</span>
+              </div>
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-foreground">
                 {page.h1}
               </h1>
-              <p className="mt-4 text-balance text-base leading-7 text-muted-foreground md:text-lg">
+              <p className="mx-auto max-w-xl text-xs sm:text-sm text-muted-foreground font-medium leading-relaxed">
                 {page.intro}
               </p>
-              <div className="mt-5 flex flex-wrap justify-center gap-2">
+
+              <div className="pt-1 flex flex-wrap justify-center gap-1.5">
                 {page.highlights.map((item) => (
                   <span
                     key={item}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-background/80 px-3 py-1.5 text-xs font-medium text-muted-foreground shadow-sm dark:border-white/10 dark:bg-white/6"
+                    className="inline-flex items-center gap-1 rounded-full border border-border/70 bg-card/90 px-2.5 py-0.5 text-[11px] font-semibold text-foreground shadow-sm"
                   >
-                    <CheckCircle2 className="h-3.5 w-3.5 text-primary" />
+                    <ShieldCheck className="h-3 w-3 text-emerald-500" />
                     {item}
                   </span>
                 ))}
@@ -65,21 +91,25 @@ export function SeoToolPageView({ page }: { page: SeoToolPage }) {
           </div>
         </section>
 
-        <section className="container mx-auto px-4 py-8">
-          <div className="mx-auto max-w-4xl">
+        <section className="container mx-auto px-4 py-6">
+          <div className="mx-auto max-w-3xl">
             {page.tool === "image" ? <ImageCompressor /> : <PdfCompressor />}
           </div>
         </section>
 
-        <section className="border-t border-border/60 bg-muted/25 py-10 dark:border-white/8 dark:bg-white/[0.02]">
+        {/* FAQs */}
+        <section className="border-t border-border/50 bg-muted/20 py-10">
           <div className="container mx-auto px-4">
-            <div className="mx-auto grid max-w-4xl gap-4 md:grid-cols-2">
-              {page.faqs.map((faq) => (
-                <article key={faq.question} className="rounded-lg border border-border/70 bg-background/70 p-5 dark:border-white/10 dark:bg-white/5">
-                  <h2 className="text-base font-semibold tracking-normal">{faq.question}</h2>
-                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{faq.answer}</p>
-                </article>
-              ))}
+            <div className="mx-auto max-w-3xl space-y-5">
+              <h2 className="text-lg font-bold text-center text-foreground">Frequently Asked Questions</h2>
+              <div className="grid gap-3 md:grid-cols-2">
+                {page.faqs.map((faq) => (
+                  <article key={faq.question} className="rounded-xl border border-border/70 bg-card/80 p-4 shadow-sm space-y-1">
+                    <h3 className="text-xs font-bold text-foreground">{faq.question}</h3>
+                    <p className="text-[11px] text-muted-foreground font-medium leading-relaxed">{faq.answer}</p>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         </section>

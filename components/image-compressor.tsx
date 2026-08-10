@@ -376,12 +376,14 @@ export function ImageCompressor() {
   const downloadFile = (fileData: ImageFile) => {
     if (!fileData.compressedFile) return
 
+    const downloadUrl = URL.createObjectURL(fileData.compressedFile)
     const link = document.createElement("a")
-    link.href = URL.createObjectURL(fileData.compressedFile)
+    link.href = downloadUrl
     link.download = fileData.compressedFileName ?? fileData.compressedFile.name
     document.body.appendChild(link)
     link.click()
     document.body.removeChild(link)
+    URL.revokeObjectURL(downloadUrl)
   }
 
   const downloadAll = () => {

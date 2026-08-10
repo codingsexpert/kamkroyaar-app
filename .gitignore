@@ -6,7 +6,15 @@ __v0_jsx-dev-runtime.ts
 .v0-trash/
 .vercel/
 
-# Environment variables
+# Environment variables — NEVER commit these
+.env
+.env.local
+.env.development
+.env.development.local
+.env.test
+.env.test.local
+.env.production
+.env.production.local
 .env*.local
 
 # Common ignores
@@ -16,3 +24,19 @@ node_modules
 __pycache__/
 *.pyc
 tsconfig.tsbuildinfo
+
+# Certificates & secrets
+certificates/
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Temp PDF test files
+test_*.pdf
+*.tmp
+
+# Python virtualenv
+.venv/
+.venv-pdf/

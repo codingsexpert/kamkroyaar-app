@@ -16,8 +16,8 @@
   --secondary-foreground: oklch(0.2 0.02 30);
   --muted: oklch(0.93 0.01 85);
   --muted-foreground: oklch(0.5 0.02 30);
-  --accent: oklch(0.7 0.18 50);
-  --accent-foreground: oklch(0.2 0.02 30);
+  --accent: oklch(0.6 0.18 250);
+  --accent-foreground: oklch(0.98 0.005 85);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.98 0 0);
   --border: oklch(0.88 0.02 85);
@@ -54,8 +54,8 @@
   --secondary-foreground: oklch(0.93 0.01 110);
   --muted: oklch(0.27 0.012 220);
   --muted-foreground: oklch(0.74 0.012 110);
-  --accent: oklch(0.78 0.16 80);
-  --accent-foreground: oklch(0.17 0.014 220);
+  --accent: oklch(0.55 0.2 250);
+  --accent-foreground: oklch(0.98 0.005 85);
   --destructive: oklch(0.61 0.2 28);
   --destructive-foreground: oklch(0.95 0 0);
   --border: oklch(0.35 0.018 220 / 0.7);
@@ -78,9 +78,47 @@
   --success-foreground: oklch(0.17 0.014 220);
 }
 
+html, body {
+  min-height: 100vh;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden !important;
+  overscroll-behavior-x: none !important;
+  touch-action: pan-y;
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    #d1fae5 0%,
+    #e0f2fe 12%,
+    #e0e7ff 25%,
+    #f3e8ff 37%,
+    #fae8ff 50%,
+    #fce7f3 62%,
+    #ffe4e6 75%,
+    #fef3c7 87%,
+    #ccfbf1 100%
+  ) !important;
+  background-attachment: fixed !important;
+}
+
+.dark html, .dark body {
+  background: linear-gradient(
+    135deg,
+    #064e3b 0%,
+    #0c4a6e 15%,
+    #1e1b4b 30%,
+    #3b0764 45%,
+    #701a75 60%,
+    #831843 75%,
+    #451a03 90%,
+    #022c22 100%
+  ) !important;
+  background-attachment: fixed !important;
+}
+
 @theme inline {
-  --font-sans: 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
-  --font-mono: 'SFMono-Regular', 'SF Mono', 'Cascadia Code', monospace;
+  --font-sans: var(--font-sans), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), 'JetBrains Mono', monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -124,13 +162,18 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden !important;
+    max-width: 100vw;
   }
 
   * {
     @apply border-border outline-ring/50;
+    box-sizing: border-box;
   }
   body {
     @apply bg-background text-foreground;
+    overflow-x: hidden !important;
+    max-width: 100vw;
   }
 
   .dark body {
@@ -388,4 +431,29 @@
   );
   background-size: 200% 100%;
   animation: shimmer 2s ease-in-out infinite;
+}
+
+/* ChatGPT Style Sequential Streaming Card Animation */
+@keyframes cardStreamIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.93);
+    filter: blur(3px);
+  }
+  65% {
+    opacity: 0.85;
+    transform: translateY(-2px) scale(1.01);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.animate-card-stream {
+  opacity: 0;
+  animation: cardStreamIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity, filter;
 }

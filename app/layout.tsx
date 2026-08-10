@@ -1,8 +1,24 @@
 import type { Metadata, Viewport } from 'next'
+import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import Script from 'next/script'
 import { ThemeProvider } from '@/components/theme-provider'
+import { LiquidGlassBackground } from '@/components/liquid-glass-background'
 import './globals.css'
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  variable: '--font-sans',
+  display: 'swap',
+  weight: ['300', '400', '500', '600', '700', '800'],
+})
+
+const mono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-mono',
+  display: 'swap',
+  weight: ['400', '500', '600', '700'],
+})
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL && process.env.NEXT_PUBLIC_SITE_URL.startsWith('http')
@@ -13,25 +29,32 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: 'PixlExpert',
   title: {
-    default: 'PixlExpert - Image and PDF Compressor',
-    template: '%s',
+    default: 'PixlExpert - 100% Free Online PDF & Image Tools | 100% Private In-Browser',
+    template: '%s | PixlExpert',
   },
-  description: 'Compress images and PDFs online with a fast, privacy-first workflow. Reduce file size to custom KB or MB targets.',
+  description: '100% Free Online PDF & Image tools. Compress JPG/PNG to 100KB, SSC Photo & Sign Resizer (20-50KB), Passport White BG remover, Merge PDF, Split PDF & Sign PDF 100% client-side.',
   keywords: [
     'image compressor',
     'pdf compressor',
     'compress image to 100kb',
     'compress pdf to 1mb',
-    'file size reducer',
-    'compress images',
-    'compress pdf',
-    'online compressor',
-    'free file compressor',
+    'ssc photo resizer',
+    'ssc signature resizer',
+    'passport photo white background remover',
+    'white background photo editor',
+    'merge pdf free',
+    'split pdf online',
+    'sign pdf online',
+    'watermark pdf',
+    'jpg to pdf converter',
+    'pdf to jpg converter',
+    'free online pdf tools',
+    'in-browser privacy-first pdf tools',
   ],
   authors: [{ name: 'PixlExpert' }],
   creator: 'PixlExpert',
   alternates: {
-    canonical: '/',
+    canonical: siteUrl,
   },
   icons: {
     icon: [
@@ -42,30 +65,37 @@ export const metadata: Metadata = {
   },
   manifest: '/manifest.webmanifest',
   openGraph: {
-    title: 'PixlExpert - Image and PDF Compressor',
+    title: 'PixlExpert - 100% Free Online PDF & Image Tools',
     description: 'Compress images and PDFs with a fast, privacy-first workflow and custom size targets.',
     type: 'website',
     locale: 'en_IN',
     siteName: 'PixlExpert',
-    url: '/',
+    url: siteUrl,
     images: [
       {
-        url: '/opengraph-image',
+        url: `${siteUrl}/opengraph-image`,
         width: 1200,
         height: 630,
-        alt: 'PixlExpert social preview',
+        alt: 'PixlExpert free online pdf & image tools',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'PixlExpert - Image and PDF Compressor',
+    title: 'PixlExpert - 100% Free Online PDF & Image Tools',
     description: 'Compress images and PDFs directly in your browser with a fast, privacy-first workflow.',
-    images: ['/twitter-image'],
+    images: [`${siteUrl}/twitter-image`],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
   other: {
     'google-adsense-account': 'ca-pub-7780301490128679',
@@ -82,6 +112,32 @@ export const viewport: Viewport = {
   ],
 }
 
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'PixlExpert',
+  alternateName: 'PixlExpert Free Online PDF & Image Tools',
+  url: siteUrl,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${siteUrl}/?s={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+}
+
+const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'PixlExpert',
+  url: siteUrl,
+  logo: `${siteUrl}/icon.svg`,
+  sameAs: [
+    'https://linkedin.com',
+    'https://github.com',
+    'https://twitter.com',
+  ],
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -91,14 +147,25 @@ export default function RootLayout({
   const enableVercelAnalytics = process.env.NEXT_PUBLIC_SITE_URL?.includes('pixlexpert.com') ?? false
 
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className="font-sans antialiased bg-background">
+    <html lang="en" suppressHydrationWarning className={`${jakarta.variable} ${mono.variable} font-sans overflow-x-hidden`}>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+      </head>
+      <body className={`${jakarta.className} font-sans antialiased bg-background overflow-x-hidden min-h-screen`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
           enableSystem
           disableTransitionOnChange
         >
+          <LiquidGlassBackground />
           {children}
         </ThemeProvider>
         {adsenseClient ? (
