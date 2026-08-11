@@ -1,3 +1,4 @@
+import Script from 'next/script'
 import type { Metadata, Viewport } from 'next'
 import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
@@ -105,6 +106,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#22c55e' },
     { media: '(prefers-color-scheme: dark)', color: '#16a34a' },
@@ -147,24 +150,29 @@ export default function RootLayout({
 
   return (
     <html lang="en" suppressHydrationWarning className={`${jakarta.variable} ${mono.variable} font-sans overflow-x-hidden`}>
-      <head>
-        <script
+      <body className={`${jakarta.className} font-sans antialiased bg-background overflow-x-hidden min-h-screen`}>
+        <Script
+          id="website-jsonld"
           type="application/ld+json"
+          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
-        <script
+        <Script
+          id="organization-jsonld"
           type="application/ld+json"
+          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
         {adsenseClient ? (
-          <script
+          <Script
+            id="adsense-script"
             async
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
             crossOrigin="anonymous"
+            strategy="afterInteractive"
           />
         ) : null}
-      </head>
-      <body className={`${jakarta.className} font-sans antialiased bg-background overflow-x-hidden min-h-screen`}>
+
         <ThemeProvider
           attribute="class"
           defaultTheme="light"

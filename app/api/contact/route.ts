@@ -13,12 +13,16 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 })
     }
 
+    const requestOrigin = request.headers.get("origin") || "http://localhost:3000"
+
     // Send payload to FormSubmit service targeting mukeshcodingsexpert@gmail.com
     const response = await fetch(`https://formsubmit.co/ajax/${DEST_EMAIL}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
+        Origin: requestOrigin,
+        Referer: `${requestOrigin}/contact`,
       },
       body: JSON.stringify({
         _subject: `New PixlExpert Contact: ${subject || "General Inquiry"}`,
@@ -32,10 +36,32 @@ export async function POST(request: Request) {
       }),
     })
 
-    if (!response.ok) {
-      const errText = await response.text()
-      console.error("[contact-api] Delivery failed:", errText)
-      return NextResponse.json({ error: "Failed to send email message" }, { status: 500 })
+    const responseText = await response.text()
+    let data: any = {}
+    try {
+      data = JSON.parse(responseText)
+    } catch {
+      data = {}
+    }
+
+    if (!response.ok || data.success === "false" || data.success === false) {
+      console.error("[contact-api] Delivery failed:", responseText)
+
+      // If FormSubmit requires first-time email activation
+      if (data.message && data.message.includes("Activation")) {
+        return NextResponse.json(
+          {
+            error:
+              "FormSubmit activation required: Please check inbox of mukeshcodingsexpert@gmail.com and click 'Activate Form' link.",
+          },
+          { status: 400 }
+        )
+      }
+
+      return NextResponse.json(
+        { error: data.message || "Failed to send email message. Please try again." },
+        { status: 500 }
+      )
     }
 
     return NextResponse.json({ success: true, message: "Email sent successfully" })
