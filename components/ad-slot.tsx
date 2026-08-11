@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect } from "react"
+import { useEffect, useRef } from "react"
 import { cn } from "@/lib/utils"
 
 declare global {
@@ -29,16 +29,18 @@ export function AdSlot({
   const normalizedSlotId = slotId?.trim()
   const isConfigured = Boolean(adsenseClient && normalizedSlotId)
 
+  const pushedRef = useRef(false)
+
   useEffect(() => {
-    if (!isConfigured) return
+    if (!isConfigured || pushedRef.current) return
 
     try {
-      window.adsbygoogle = window.adsbygoogle || []
-      window.adsbygoogle.push({})
+      pushedRef.current = true
+      ;(window.adsbygoogle = window.adsbygoogle || []).push({})
     } catch {
       // Ignore hydration/script timing issues and let AdSense retry on refresh.
     }
-  }, [isConfigured, slotId])
+  }, [isConfigured, normalizedSlotId])
 
   if (!isConfigured) {
     return null

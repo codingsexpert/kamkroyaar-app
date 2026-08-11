@@ -7,6 +7,7 @@ import { HowItWorksSection } from "@/components/how-it-works-section"
 import { FaqSection } from "@/components/faq-section"
 import { ContactSection } from "@/components/contact-section"
 import { Footer } from "@/components/footer"
+import { AdSlot } from "@/components/ad-slot"
 
 export const metadata: Metadata = {
   title: "PixlExpert - Free In-Browser PDF & Media Suite | SSC Resizer & Image Tools",
@@ -24,8 +25,14 @@ export default function Home() {
         {/* Section 2: Clean Multi-Gradient Hero Banner */}
         <HeroSection />
 
+        {/* Ad Placement: Top Primary Banner */}
+        <AdSlot slotId={process.env.NEXT_PUBLIC_AD_SLOT_PRIMARY} />
+
         {/* Section 3: 16 Spectrum Tools Grid */}
         <ToolsGrid />
+
+        {/* Ad Placement: Mobile / Inline Ad */}
+        <AdSlot slotId={process.env.NEXT_PUBLIC_AD_SLOT_MOBILE_INLINE} />
 
         {/* Section 4: Bento Grid Features & Live Trust Counter */}
         <FeaturesSection />
