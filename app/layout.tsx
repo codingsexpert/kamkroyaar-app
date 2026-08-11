@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
-import Script from 'next/script'
 import { ThemeProvider } from '@/components/theme-provider'
 import { LiquidGlassBackground } from '@/components/liquid-glass-background'
 import './globals.css'
@@ -157,6 +156,13 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
+        {adsenseClient ? (
+          <script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
+            crossOrigin="anonymous"
+          />
+        ) : null}
       </head>
       <body className={`${jakarta.className} font-sans antialiased bg-background overflow-x-hidden min-h-screen`}>
         <ThemeProvider
@@ -168,15 +174,6 @@ export default function RootLayout({
           <LiquidGlassBackground />
           {children}
         </ThemeProvider>
-        {adsenseClient ? (
-          <Script
-            id="adsense-script"
-            async
-            strategy="afterInteractive"
-            crossOrigin="anonymous"
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
-          />
-        ) : null}
         {process.env.NODE_ENV === 'production' && enableVercelAnalytics ? <Analytics /> : null}
       </body>
     </html>
