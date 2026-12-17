@@ -4,6 +4,7 @@ import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { ThemeProvider } from '@/components/theme-provider'
 import { LiquidGlassBackground } from '@/components/liquid-glass-background'
+import { siteUrl } from '@/lib/seo-pages'
 import './globals.css'
 
 const jakarta = Plus_Jakarta_Sans({
@@ -19,11 +20,6 @@ const mono = JetBrains_Mono({
   display: 'swap',
   weight: ['400', '500', '600', '700'],
 })
-
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL && process.env.NEXT_PUBLIC_SITE_URL.startsWith('http')
-    ? process.env.NEXT_PUBLIC_SITE_URL
-    : 'http://localhost:3000'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
