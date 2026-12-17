@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🛠️ KamKroYaar
+# KamKroYaar
 
 **All-in-One PDF & Image Processing Toolkit — Fast, Clean & Production-Ready**
 
@@ -11,58 +11,58 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![pnpm](https://img.shields.io/badge/pnpm-10.0-F69220?style=for-the-badge&logo=pnpm&logoColor=white)](https://pnpm.io/)
 
-🔗 **Live App:** [kamkroyaar-app-five.vercel.app](https://kamkroyaar-app-five.vercel.app)
+**Live App:** [kamkroyaar-app-five.vercel.app](https://kamkroyaar-app-five.vercel.app)
 
 </div>
 
 ---
 
-## 🧰 Tech Stack & Libraries Used
+## Tech Stack & Libraries Used
 
 | Category | Technology / Package | Purpose |
 | :--- | :--- | :--- |
-| ⚡ **Framework** | `next` (`16.2.6`), `react` (`19`), `typescript` | App Router, Turbopack, SSR & API routes |
-| 🎨 **Styling & UI** | `tailwindcss` (`v4`), `tw-animate-css`, `clsx`, `tailwind-merge` | Utility-first styling & animations |
-| 🧩 **UI Components** | `@radix-ui/*`, `cmdk`, `vaul`, `sonner`, `embla-carousel-react` | Accessible dialogs, drawers, toasts & carousels |
-| 🎯 **Icons** | `lucide-react` | Consistent vector icons across all tools |
-| 🖼️ **Image Engine** | `sharp`, `browser-image-compression`, `react-dropzone` | Server & client image compression, resizing & conversion |
-| 📄 **PDF Engine** | `pdf-lib`, `pdfjs-dist`, `muhammara`, `docx` | Merge, split, rotate, watermark, sign, protect/unlock & PDF-to-Word |
-| 🔍 **OCR & Data** | `tesseract.js`, `recharts` | Image-to-text OCR & analytics charts |
-| 📝 **Forms & Validation** | `react-hook-form`, `zod`, `@hookform/resolvers` | Type-safe forms & schema validation |
-| ☁️ **Backend & Infra** | `@supabase/ssr`, `@supabase/supabase-js`, `@vercel/analytics` | Auth/DB client, analytics & Vercel deployment |
-| 🐍 **PDF Fallback** | Ghostscript + Python (`requirements-pdf.txt`) | High-ratio server-side PDF compression fallback |
+| **Framework** | `next` (`16.2.6`), `react` (`19`), `typescript` | App Router, Turbopack, SSR & API routes |
+| **Styling & UI** | `tailwindcss` (`v4`), `tw-animate-css`, `clsx`, `tailwind-merge` | Utility-first styling & animations |
+| **UI Components** | `@radix-ui/*`, `cmdk`, `vaul`, `sonner`, `embla-carousel-react` | Accessible dialogs, drawers, toasts & carousels |
+| **Icons** | `lucide-react` | Consistent vector icons across all tools |
+| **Image Engine** | `sharp`, `browser-image-compression`, `react-dropzone` | Server & client image compression, resizing & conversion |
+| **PDF Engine** | `pdf-lib`, `pdfjs-dist`, `muhammara`, `docx` | Merge, split, rotate, watermark, sign, protect/unlock & PDF-to-Word |
+| **OCR & Data** | `tesseract.js`, `recharts` | Image-to-text OCR & analytics charts |
+| **Forms & Validation** | `react-hook-form`, `zod`, `@hookform/resolvers` | Type-safe forms & schema validation |
+| **Backend & Infra** | `@supabase/ssr`, `@supabase/supabase-js`, `@vercel/analytics` | Auth/DB client, analytics & Vercel deployment |
+| **PDF Fallback** | Ghostscript + Python (`requirements-pdf.txt`) | High-ratio server-side PDF compression fallback |
 
 ---
 
-## ✨ Features
+## Features
 
-### 📄 PDF Tools
+### PDF Tools
 | Tool | Route | Description |
 | :--- | :--- | :--- |
-| 🗜️ **PDF Compressor** | `/pdf-compressor` | Compress PDFs to target sizes (`500KB`, `1MB`, `2MB`, `5MB`, `10MB`, `20MB`, `50MB`) |
-| ➕ **Merge PDF** | `/merge-pdf` | Combine multiple PDFs into one |
-| ✂️ **Split PDF** | `/split-pdf` | Extract pages or split a PDF |
-| 🗂️ **Organize PDF** | `/organize-pdf` | Reorder, delete, or arrange PDF pages |
-| 🔄 **Rotate PDF** | `/rotate-pdf` | Rotate PDF pages |
-| 🔢 **Page Numbers** | `/page-numbers-pdf` | Add page numbering to PDFs |
-| 💧 **Watermark PDF** | `/watermark-pdf` | Stamp text/image watermarks |
-| ✍️ **Sign PDF** | `/sign-pdf` | Add signatures to PDF documents |
-| 🔒 **Protect / Unlock** | `/protect-pdf`, `/unlock-pdf` | Add or remove PDF password protection |
-| 🔁 **PDF Converters** | `/pdf-to-jpg`, `/jpg-to-pdf`, `/pdf-to-word` | Convert between PDF, JPG, and Word (`.docx`) |
+| **PDF Compressor** | `/pdf-compressor` | Compress PDFs to target sizes (`500KB`, `1MB`, `2MB`, `5MB`, `10MB`, `20MB`, `50MB`) |
+| **Merge PDF** | `/merge-pdf` | Combine multiple PDFs into one |
+| **Split PDF** | `/split-pdf` | Extract pages or split a PDF |
+| **Organize PDF** | `/organize-pdf` | Reorder, delete, or arrange PDF pages |
+| **Rotate PDF** | `/rotate-pdf` | Rotate PDF pages |
+| **Page Numbers** | `/page-numbers-pdf` | Add page numbering to PDFs |
+| **Watermark PDF** | `/watermark-pdf` | Stamp text/image watermarks |
+| **Sign PDF** | `/sign-pdf` | Add signatures to PDF documents |
+| **Protect / Unlock** | `/protect-pdf`, `/unlock-pdf` | Add or remove PDF password protection |
+| **PDF Converters** | `/pdf-to-jpg`, `/jpg-to-pdf`, `/pdf-to-word` | Convert between PDF, JPG, and Word (`.docx`) |
 
-### 🖼️ Image Tools
+### Image Tools
 | Tool | Route | Description |
 | :--- | :--- | :--- |
-| 🗜️ **Image Compressor** | `/image-compressor` | Compress images to target sizes (`50KB`, `100KB`, `200KB`, `500KB`, `1MB`, `2MB`, `5MB`) |
-| 🔁 **Convert Image** | `/convert-image` | Convert between image formats |
-| 📈 **Image Upscaler** | `/image-upscaler` | Upscale image resolution |
-| 🔤 **Image to Text (OCR)** | `/image-to-text` | Extract text from images using `tesseract.js` |
-| 🪪 **Passport Photo Maker** | `/passport-photo-maker` | Create standard passport-size photos |
-| 📐 **SSC Photo Resizer** | `/ssc-photo-resizer` | Resize photos for SSC exam forms |
+| **Image Compressor** | `/image-compressor` | Compress images to target sizes (`50KB`, `100KB`, `200KB`, `500KB`, `1MB`, `2MB`, `5MB`) |
+| **Convert Image** | `/convert-image` | Convert between image formats |
+| **Image Upscaler** | `/image-upscaler` | Upscale image resolution |
+| **Image to Text (OCR)** | `/image-to-text` | Extract text from images using `tesseract.js` |
+| **Passport Photo Maker** | `/passport-photo-maker` | Create standard passport-size photos |
+| **SSC Photo Resizer** | `/ssc-photo-resizer` | Resize photos for SSC exam forms |
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 kamkroyaar-app/
@@ -90,12 +90,12 @@ kamkroyaar-app/
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 - **Node.js** `22+`
 - **pnpm** `10.x`
-- _(Optional)_ **Python 3** & **Ghostscript** for server-side PDF compression
+- *(Optional)* **Python 3** & **Ghostscript** for server-side PDF compression
 
 ### Local Setup
 
@@ -121,7 +121,7 @@ Open **http://localhost:8080** in your browser.
 
 ---
 
-## 📜 Available Scripts
+## Available Scripts
 
 | Command | Description |
 | :--- | :--- |
@@ -135,11 +135,11 @@ Open **http://localhost:8080** in your browser.
 
 ---
 
-## 📚 Additional Docs
+## Additional Docs
 
-- 🏗️ [PRODUCT_ARCHITECTURE.md](./PRODUCT_ARCHITECTURE.md)
-- 🚢 [DEPLOYMENT.md](./DEPLOYMENT.md)
-- 🔄 [FULL_DEPLOY_FLOW.md](./FULL_DEPLOY_FLOW.md)
-- 🌐 [NGINX_SETUP.md](./NGINX_SETUP.md)
-- ✅ [PRODUCTION_CHECKLIST.md](./PRODUCTION_CHECKLIST.md)
-- 📢 [ADS_SETUP.md](./ADS_SETUP.md)
+- [PRODUCT_ARCHITECTURE.md](./PRODUCT_ARCHITECTURE.md)
+- [DEPLOYMENT.md](./DEPLOYMENT.md)
+- [FULL_DEPLOY_FLOW.md](./FULL_DEPLOY_FLOW.md)
+- [NGINX_SETUP.md](./NGINX_SETUP.md)
+- [PRODUCTION_CHECKLIST.md](./PRODUCTION_CHECKLIST.md)
+- [ADS_SETUP.md](./ADS_SETUP.md)
