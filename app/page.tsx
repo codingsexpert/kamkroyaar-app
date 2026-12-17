@@ -5,7 +5,6 @@ import { ToolsGrid } from "@/components/tools-grid"
 import { FeaturesSection } from "@/components/features-section"
 import { HowItWorksSection } from "@/components/how-it-works-section"
 import { FaqSection } from "@/components/faq-section"
-import { ContactSection } from "@/components/contact-section"
 import { Footer } from "@/components/footer"
 import { AdSlot } from "@/components/ad-slot"
 
@@ -21,30 +20,18 @@ export default function Home() {
       {/* Section 1: Sticky Mega Navigation Header */}
       <Header />
 
-      <main className="flex-1 space-y-4 md:space-y-8 overflow-x-hidden w-full max-w-full">
-        {/* Section 2: Clean Multi-Gradient Hero Banner */}
+      <main className="flex-1 overflow-x-hidden w-full max-w-full">
         <HeroSection />
 
-        {/* Ad Placement: Top Primary Banner */}
-        <AdSlot slotId={process.env.NEXT_PUBLIC_AD_SLOT_PRIMARY} />
-
-        {/* Section 3: 16 Spectrum Tools Grid */}
         <ToolsGrid />
 
-        {/* Ad Placement: Mobile / Inline Ad */}
         <AdSlot slotId={process.env.NEXT_PUBLIC_AD_SLOT_MOBILE_INLINE} />
 
-        {/* Section 4: Bento Grid Features & Live Trust Counter */}
         <FeaturesSection />
 
-        {/* Section 5: How It Works 3-Step Guide */}
         <HowItWorksSection />
 
-        {/* Section 6: FAQ Accordion */}
         <FaqSection />
-
-        {/* Section 7: Developer Bio & Contact Form Card */}
-        <ContactSection />
       </main>
 
       {/* Section 8: Colored Brand Badges Footer */}

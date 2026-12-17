@@ -76,11 +76,11 @@ export function Footer() {
         {/* Brand Section & Social Icons (Screenshot 1 exact match) */}
         <div className="space-y-4">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-tr from-purple-500 via-pink-500 to-rose-500 text-white shadow-md">
-              <FileDown className="h-5.5 w-5.5" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-xs">
+              <FileDown className="h-5 w-5" />
             </div>
-            <span className="text-xl font-black tracking-tight text-foreground">
-              Pixl<span className="bg-gradient-to-r from-purple-500 to-pink-500 bg-clip-text text-transparent">Expert</span>
+            <span className="text-lg font-bold tracking-tight text-foreground">
+              Pixl<span className="text-emerald-600 dark:text-emerald-400">Expert</span>
             </span>
           </div>
 

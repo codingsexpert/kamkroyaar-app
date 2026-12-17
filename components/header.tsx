@@ -175,11 +175,11 @@ export function Header() {
       <div className="container mx-auto flex h-16 items-center justify-between px-3 sm:px-6">
         {/* Left: Brand Logo */}
         <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-purple-500 via-pink-500 to-rose-500 text-white shadow-md transition-transform group-hover:scale-105">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-xs transition-transform group-hover:scale-105">
             <FileDown className="h-5 w-5" />
           </div>
-          <span className="text-lg sm:text-xl font-black tracking-tight text-foreground">
-            Pixl<span className="bg-gradient-to-r from-purple-500 to-pink-500 bg-clip-text text-transparent">Expert</span>
+          <span className="text-lg sm:text-xl font-bold tracking-tight text-foreground">
+            Pixl<span className="text-emerald-600 dark:text-emerald-400">Expert</span>
           </span>
         </Link>
 
