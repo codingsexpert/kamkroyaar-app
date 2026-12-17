@@ -1,4 +1,4 @@
-upstream kamkroyaar_app {
+upstream pixlexpert_app {
     server 127.0.0.1:3000;
     keepalive 32;
 }
@@ -41,11 +41,11 @@ server {
     proxy_read_timeout 300s;
     send_timeout 300s;
 
-    access_log /var/log/nginx/kamkroyaar.access.log;
-    error_log /var/log/nginx/kamkroyaar.error.log warn;
+    access_log /var/log/nginx/pixlexpert.access.log;
+    error_log /var/log/nginx/pixlexpert.error.log warn;
 
     location / {
-        proxy_pass http://kamkroyaar_app;
+        proxy_pass http://pixlexpert_app;
         proxy_http_version 1.1;
 
         proxy_set_header Host $host;

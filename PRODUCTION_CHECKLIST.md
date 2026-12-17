@@ -1,6 +1,6 @@
 # Production Checklist
 
-This checklist is for the live deployment phase of KamKroYaar. It focuses on stability, abuse protection, monitoring, and operational safety.
+This checklist is for the live deployment phase of PixlExpert. It focuses on stability, abuse protection, monitoring, and operational safety.
 
 ## Before Launch
 

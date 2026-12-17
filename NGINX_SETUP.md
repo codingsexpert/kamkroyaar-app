@@ -1,6 +1,6 @@
 # Nginx Setup
 
-This file explains how to use the included Nginx config for KamKroYaar on a VPS.
+This file explains how to use the included Nginx config for PixlExpert on a VPS.
 
 ## Included Template
 
@@ -35,13 +35,13 @@ sudo apt install -y nginx
 2. Copy the config:
 
 ```bash
-sudo cp nginx.conf.example /etc/nginx/sites-available/kamkroyaar
+sudo cp nginx.conf.example /etc/nginx/sites-available/pixlexpert
 ```
 
 3. Edit the file:
 
 ```bash
-sudo nano /etc/nginx/sites-available/kamkroyaar
+sudo nano /etc/nginx/sites-available/pixlexpert
 ```
 
 Update:
@@ -52,7 +52,7 @@ Update:
 4. Enable the site:
 
 ```bash
-sudo ln -s /etc/nginx/sites-available/kamkroyaar /etc/nginx/sites-enabled/kamkroyaar
+sudo ln -s /etc/nginx/sites-available/pixlexpert /etc/nginx/sites-enabled/pixlexpert
 ```
 
 5. Remove default config if needed:
@@ -122,8 +122,8 @@ These values leave enough multipart overhead and processing time for PDFs up to 
 
 Logs will be written to:
 
-- `/var/log/nginx/kamkroyaar.access.log`
-- `/var/log/nginx/kamkroyaar.error.log`
+- `/var/log/nginx/pixlexpert.access.log`
+- `/var/log/nginx/pixlexpert.error.log`
 
 ## Health Check
 

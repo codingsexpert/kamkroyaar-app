@@ -1,17 +1,17 @@
 <div align="center">
 
-# KamKroYaar
+# PixlExpert
 
 **All-in-One PDF & Image Processing Toolkit — Fast, Clean & Production-Ready**
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://kamkroyaar-app-five.vercel.app)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-pixlexpert.com-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://pixlexpert.com)
 [![Next.js](https://img.shields.io/badge/Next.js-16.2.6-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![pnpm](https://img.shields.io/badge/pnpm-10.0-F69220?style=for-the-badge&logo=pnpm&logoColor=white)](https://pnpm.io/)
 
-**Live App:** [kamkroyaar-app-five.vercel.app](https://kamkroyaar-app-five.vercel.app)
+**Live App:** [pixlexpert.com](https://pixlexpert.com)
 
 </div>
 

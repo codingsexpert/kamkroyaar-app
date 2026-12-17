@@ -1,6 +1,6 @@
 # Full Deploy Flow
 
-This is the complete deployment sequence for KamKroYaar on a VPS using:
+This is the complete deployment sequence for PixlExpert on a VPS using:
 
 - Docker
 - Nginx
@@ -123,13 +123,13 @@ It should return a JSON response with `status: "ok"`.
 Copy the included config:
 
 ```bash
-sudo cp nginx.conf.example /etc/nginx/sites-available/kamkroyaar
+sudo cp nginx.conf.example /etc/nginx/sites-available/pixlexpert
 ```
 
 Edit it:
 
 ```bash
-sudo nano /etc/nginx/sites-available/kamkroyaar
+sudo nano /etc/nginx/sites-available/pixlexpert
 ```
 
 Replace every `yourdomain.com` with your real domain.
@@ -137,7 +137,7 @@ Replace every `yourdomain.com` with your real domain.
 Enable the config:
 
 ```bash
-sudo ln -s /etc/nginx/sites-available/kamkroyaar /etc/nginx/sites-enabled/kamkroyaar
+sudo ln -s /etc/nginx/sites-available/pixlexpert /etc/nginx/sites-enabled/pixlexpert
 sudo rm -f /etc/nginx/sites-enabled/default
 ```
 
@@ -212,8 +212,8 @@ docker compose logs -f
 Nginx logs:
 
 ```bash
-sudo tail -f /var/log/nginx/kamkroyaar.access.log
-sudo tail -f /var/log/nginx/kamkroyaar.error.log
+sudo tail -f /var/log/nginx/pixlexpert.access.log
+sudo tail -f /var/log/nginx/pixlexpert.error.log
 ```
 
 ## 13. Useful Restart Commands

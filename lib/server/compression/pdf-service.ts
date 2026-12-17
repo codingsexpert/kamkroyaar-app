@@ -105,7 +105,7 @@ async function compressWithGhostscript(
 
   for (const { dpi, quality } of attemptCandidates) {
       ensureDeadline(deadlineAt, "PDF compression timed out")
-      const attemptPath = join(tmpdir(), `kamkro-gs-${dpi}-${quality}-${Date.now()}.pdf`)
+      const attemptPath = join(tmpdir(), `pixlexpert-gs-${dpi}-${quality}-${Date.now()}.pdf`)
 
       try {
         await execFile(gsPath, [
@@ -218,7 +218,7 @@ export function getPdfCompressionCapabilities(): CompressionCapabilities["pdf"] 
 }
 
 export async function compressPdf(file: File, targetBytes: number): Promise<CompressionResult> {
-  const tempDir = await mkdtemp(join(tmpdir(), "kamkro-pdf-"))
+  const tempDir = await mkdtemp(join(tmpdir(), "pixlexpert-pdf-"))
   const deadlineAt = createDeadline(compressionConfig.pdfCompression.totalTimeoutMs)
 
   try {
