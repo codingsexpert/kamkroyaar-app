@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Testimonials</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ground: #FAFAFA;
+      --card: #FFFFFF;
+      --ink: #09090B;
+      --muted: #71717A;
+      --border: #E4E4E7;
+      --accent: #4F46E5;
+      --ease: cubic-bezier(.16, 1, .3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--ground);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .testimonials-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      width: 100%;
+      padding: 64px 0;
+      background: var(--ground);
+    }
+
+    .testimonials-header {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .testimonials-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 8px;
+    }
+
+    .testimonials-title {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .testimonials-subtitle {
+      margin: 10px auto 0;
+      max-width: 520px;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .marquee-stack {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .marquee-viewport {
+      width: 100%;
+      min-width: 0;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 16px;
+      padding: 2px 0;
+      will-change: transform;
+      animation: marquee-scroll 38s linear infinite;
+    }
+
+    .marquee-track--reverse {
+      animation-direction: reverse;
+      animation-duration: 42s;
+    }
+
+    .marquee-viewport:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-group {
+      display: flex;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    @keyframes marquee-scroll {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .t-card {
+      width: 310px;
+      flex-shrink: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 1px 2px rgba(9, 9, 11, .04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 240ms var(--ease), transform 240ms var(--ease);
+    }
+
+    .t-card:hover {
+      border-color: #D4D4D8;
+      transform: translateY(-1px);
+    }
+
+    .t-quote {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .t-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .t-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #FFFFFF;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+    }
+
+    .t-meta {
+      min-width: 0;
+    }
+
+    .t-name {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .t-role {
+      margin: 2px 0 0;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 640px) {
+      .t-card {
+        width: 272px;
+        padding: 16px;
+      }
+      .marquee-viewport {
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+      }
+    }
+
+    /* Reduced-motion fallback: remove marquee entirely and show readable grid */
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-viewport {
+        overflow: visible;
+        -webkit-mask-image: none;
+        mask-image: none;
+        padding: 0 20px;
+      }
+
+      .marquee-track {
+        animation: none !important;
+        width: 100%;
+        display: block;
+      }
+
+      .marquee-group[aria-hidden="true"] {
+        display: none;
+      }
+
+      .marquee-group {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        width: 100%;
+      }
+
+      .t-card {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) and (max-width: 900px) {
+      .marquee-group {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) and (max-width: 560px) {
+      .marquee-group {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="testimonials-section" aria-label="Customer testimonials">
+    <div class="testimonials-header">
+      <p class="testimonials-eyebrow">Testimonials</p>
+      <h2 class="testimonials-title">Trusted for everyday document workflows</h2>
+      <p class="testimonials-subtitle">
+        Teams, students, and applicants rely on fast, predictable compression without sign-ups.
+      </p>
+    </div>
+
+    <div class="marquee-stack">
+      <!-- Row 1: Leftward -->
+      <div class="marquee-viewport">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <article class="t-card">
+              <p class="t-quote">"Compressed a 14 MB scanned application down to 480 KB in seconds. Text stayed crisp enough for portal review."</p>
+              <div class="t-author">
+                <span class="t-avatar" style="background:#4F46E5">AK</span>
+                <div class="t-meta">
+                  <p class="t-name">Aarav Kulkarni</p>
+                  <p class="t-role">Operations Lead, FinStack</p>
+                </div>
+              </div>
+            </article>
+            <article class="t-card">
+              <p class="t-quote">"The SSC 20–50 KB preset saved me three retakes. Cropped, resized, and accepted on the first upload."</p>
+              <div class="t-author">
+                <span class="t-avatar" style="background:#0F766E">PS</span>
+                <div class="t-meta">
+                  <p class="t-name">Priya Sharma</p>
+                  <p class="t-role">Exam Applicant, New Delhi</p>
+                </div>
+              </div>
+            </article>
+            <article class="t-card">
+              <p class="t-quote">"No login wall, no watermarks, and everything runs locally in the browser tab. Exactly how utilities should work."</p>
+              <div class="t-author">
+                <span class="t-avatar" style="background:#1D4ED8">MR</span>
+                <div class="t-meta">
+                  <p class="t-name">Marcus Reid</p>
+                  <p class="t-role">Product Designer, Northstar</p>
+                </div>
+              </div>
+            </article>
+            <article class="t-card">
+              <p class="t-quote">"Merged twelve client invoices into one ordered PDF before a call without installing heavy desktop software."</p>
+              <div class="t-author">
+                <span class="t-avatar" style="background:#9333EA">NV</span>
+                <div class="t-meta">
+                  <p class="t-name">Neha Verma</p>
+                  <p class="t-role">Independent Consultant</p>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <article class="t-card">
+              <p class="t-quote">"Compressed a 14 MB scanned application down to 480 KB in seconds. Text stayed crisp enough for portal review."</p>
+              <div class="t-author">
+                <span class="t-avatar" style="background:#4F46E5">AK</span>
+                <div class="t-meta">
+                  <p class="t-name">Aarav Kulkarni</p>
+                  <p class="t-role">Operations Lead, FinStack</p>
+                </div>
+              </div>
+            </article>
+            <article class="t-card">
+              <p class="t-quote">"The SSC 20–50 KB preset saved me three retakes. Cropped, resized, and accepted on the first upload."</p>
+              <div class="t-author">
+                <span class="t-avatar" style="background:#0F766E">PS</span>
+                <div class="t-meta">
+                  <p class="t-name">Priya Sharma</p>
+                  <p class="t-role">Exam Applicant, New Delhi</p>
+                </div>
+              </div>
+            </article>
+            <article class="t-card">
+              <p class="t-quote">"No login wall, no watermarks, and everything runs locally in the browser tab. Exactly how utilities should work."</p>
+              <div class="t-author">
+                <span class="t-avatar" style="background:#1D4ED8">MR</span>
+                <div class="t-meta">
+                  <p class="t-name">Marcus Reid</p>
+                  <p class="t-role">Product Designer, Northstar</p>
+                </div>
+              </div>
+            </article>
+            <article class="t-card">
+              <p class="t-quote">"Merged twelve client invoices into one ordered PDF before a call without installing heavy desktop software."</p>
+              <div class="t-author">
+                <span class="t-avatar" style="background:#9333EA">NV</span>
+                <div class="t-meta">
+                  <p class="t-name">Neha Verma</p>
+                  <p class="t-role">Independent Consultant</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Rightward -->
+      <div class="marquee-viewport">
+        <div class="marquee-track marquee-track--reverse">
+          <div class="marquee-group">
+            <article class="t-card">
+              <p class="t-quote">"Exact 100 KB targeting for product thumbnails keeps our storefront fast without manual trial and error."</p>
+              <div class="t-author">
+                <span class="t-avatar" style="background:#B45309">DL</span>
+                <div class="t-meta">
+                  <p class="t-name">Daniel Lin</p>
+                  <p class="t-role">Frontend Engineer, Cartly</p>
+                </div>
+              </div>
+            </article>
+            <article class="t-card">
+              <p class="t-quote">"Splitting and rotating multi-page contracts takes two clicks. Clean UI with zero distracting popups."</p>
+              <div class="t-author">
+                <span class="t-avatar" style="background:#BE123C">SC</span>
+                <div class="t-meta">
+                  <p class="t-name">Sofia Chen</p>
+                  <p class="t-role">Legal Ops, Meridian</p>
+                </div>
+              </div>
+            </article>
+            <article class="t-card">
+              <p class="t-quote">"Used the e-sign and watermark tools for an NDA on mobile—worked smoothly right in Safari."</p>
+              <div class="t-author">
+                <span class="t-avatar" style="background:#0369A1">RK</span>
+                <div class="t-meta">
+                  <p class="t-name">Rohan Kapoor</p>
+                  <p class="t-role">Founder, Studio K</p>
+                </div>
+              </div>
+            </article>
+            <article class="t-card">
+              <p class="t-quote">"Being able to hit a 1 MB limit reliably for university submissions makes this my default bookmark."</p>
+              <div class="t-author">
+                <span class="t-avatar" style="background:#4338CA">ET</span>
+                <div class="t-meta">
+                  <p class="t-name">Elena Torres</p>
+                  <p class="t-role">Graduate Researcher</p>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <article class="t-card">
+              <p class="t-quote">"Exact 100 KB targeting for product thumbnails keeps our storefront fast without manual trial and error."</p>
+              <div class="t-author">
+                <span class="t-avatar" style="background:#B45309">DL</span>
+                <div class="t-meta">
+                  <p class="t-name">Daniel Lin</p>
+                  <p class="t-role">Frontend Engineer, Cartly</p>
+                </div>
+              </div>
+            </article>
+            <article class="t-card">
+              <p class="t-quote">"Splitting and rotating multi-page contracts takes two clicks. Clean UI with zero distracting popups."</p>
+              <div class="t-author">
+                <span class="t-avatar" style="background:#BE123C">SC</span>
+                <div class="t-meta">
+                  <p class="t-name">Sofia Chen</p>
+                  <p class="t-role">Legal Ops, Meridian</p>
+                </div>
+              </div>
+            </article>
+            <article class="t-card">
+              <p class="t-quote">"Used the e-sign and watermark tools for an NDA on mobile—worked smoothly right in Safari."</p>
+              <div class="t-author">
+                <span class="t-avatar" style="background:#0369A1">RK</span>
+                <div class="t-meta">
+                  <p class="t-name">Rohan Kapoor</p>
+                  <p class="t-role">Founder, Studio K</p>
+                </div>
+              </div>
+            </article>
+            <article class="t-card">
+              <p class="t-quote">"Being able to hit a 1 MB limit reliably for university submissions makes this my default bookmark."</p>
+              <div class="t-author">
+                <span class="t-avatar" style="background:#4338CA">ET</span>
+                <div class="t-meta">
+                  <p class="t-name">Elena Torres</p>
+                  <p class="t-role">Graduate Researcher</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

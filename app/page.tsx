@@ -4,6 +4,7 @@ import { HeroSection } from "@/components/hero-section"
 import { ToolsGrid } from "@/components/tools-grid"
 import { FeaturesSection } from "@/components/features-section"
 import { HowItWorksSection } from "@/components/how-it-works-section"
+import { TestimonialsSection } from "@/components/testimonials-section"
 import { FaqSection } from "@/components/faq-section"
 import { Footer } from "@/components/footer"
 import { AdSlot } from "@/components/ad-slot"
@@ -30,6 +31,8 @@ export default function Home() {
         <FeaturesSection />
 
         <HowItWorksSection />
+
+        <TestimonialsSection />
 
         <FaqSection />
       </main>
