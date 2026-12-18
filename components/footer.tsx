@@ -50,50 +50,25 @@ function DiscordIcon(props: React.SVGProps<SVGSVGElement>) {
 
 export function Footer() {
   return (
-    <footer className="border-t border-border/40 bg-transparent pt-8 pb-10">
-      <div className="container mx-auto px-4 max-w-4xl space-y-8">
-        {/* Top Card: Verified 100% Client-Side Privacy (Ultra-Modern Liquid Glass) */}
-        <div className="group rounded-3xl border border-emerald-500/30 bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-cyan-500/10 dark:from-emerald-950/40 dark:via-teal-950/40 dark:to-cyan-950/40 p-5 sm:p-6 backdrop-blur-2xl flex items-start sm:items-center gap-4 sm:gap-5 shadow-xl shadow-emerald-500/5 hover:border-emerald-500/50 hover:shadow-2xl hover:shadow-emerald-500/10 transition-all duration-300">
-          <div className="flex h-12 sm:h-13 w-12 sm:w-13 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr from-emerald-500 via-teal-500 to-cyan-500 text-white shadow-lg shadow-emerald-500/25 ring-4 ring-emerald-500/15 group-hover:scale-105 transition-transform duration-300">
-            <ShieldCheck className="h-6.5 w-6.5" />
-          </div>
-          <div className="space-y-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-base sm:text-lg font-black tracking-tight bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 dark:from-emerald-400 dark:via-teal-300 dark:to-cyan-300 bg-clip-text text-transparent">
-                Verified 100% Client-Side Privacy
-              </h3>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[9px] font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                Zero Data Upload
+    <footer className="border-t border-border bg-muted/20 pt-10 pb-8">
+      <div className="container mx-auto px-4 max-w-6xl space-y-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+          {/* Brand Column */}
+          <div className="md:col-span-5 space-y-3">
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white">
+                <FileDown className="h-4.5 w-4.5" />
+              </div>
+              <span className="text-base font-bold tracking-tight text-foreground">
+                Pixl<span className="text-emerald-600 dark:text-emerald-400">Expert</span>
               </span>
             </div>
-            <p className="text-xs text-muted-foreground leading-relaxed font-medium">
-              Your documents never touch external servers or third-party databases. Inspect Network tab anytime to verify 0 upload requests!
+
+            <p className="text-xs text-muted-foreground max-w-sm leading-relaxed">
+              Free online PDF and image utilities designed for speed and privacy. Core tools process directly in your browser.
             </p>
-          </div>
-        </div>
 
-        {/* Brand Section & Social Icons (Screenshot 1 exact match) */}
-        <div className="space-y-4">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-xs">
-              <FileDown className="h-5 w-5" />
-            </div>
-            <span className="text-lg font-bold tracking-tight text-foreground">
-              Pixl<span className="text-emerald-600 dark:text-emerald-400">Expert</span>
-            </span>
-          </div>
-
-          <p className="text-xs text-muted-foreground font-medium max-w-lg leading-relaxed">
-            Free online PDF &amp; image tools. 100% browser-based – your files never leave your device.
-          </p>
-
-          {/* FOLLOW US Row with Professional Official Brand Icon Badges */}
-          <div className="space-y-2 pt-1">
-            <div className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
-              FOLLOW US
-            </div>
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5 pt-1">
               <a
                 href="https://linkedin.com"
                 target="_blank"
@@ -148,56 +123,51 @@ export function Footer() {
               </Link>
             </div>
           </div>
-        </div>
 
-        {/* 3 Link Columns (Ultra-Compact Micro Text & Micro Spacing) */}
-        <div className="grid grid-cols-3 gap-2 sm:gap-6 pt-4 border-t border-border/40">
-          {/* Column 1: PDF TOOLS */}
-          <div className="space-y-1.5">
-            <h4 className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-foreground">PDF TOOLS</h4>
-            <ul className="space-y-1 text-[10px] sm:text-[11px] text-muted-foreground font-medium leading-tight">
-              <li><Link href="/merge-pdf" className="hover:text-foreground transition-colors">Merge PDF</Link></li>
-              <li><Link href="/split-pdf" className="hover:text-foreground transition-colors">Split PDF</Link></li>
-              <li><Link href="/pdf-compressor" className="hover:text-foreground transition-colors">Compress PDF</Link></li>
-              <li><Link href="/rotate-pdf" className="hover:text-foreground transition-colors">Rotate PDF</Link></li>
-              <li><Link href="/watermark-pdf" className="hover:text-foreground transition-colors">Watermark PDF</Link></li>
-              <li><Link href="/sign-pdf" className="hover:text-foreground transition-colors">Sign PDF</Link></li>
-            </ul>
-          </div>
+          {/* 3 Link Columns */}
+          <div className="md:col-span-7 grid grid-cols-3 gap-4 sm:gap-8">
+            <div className="space-y-2.5">
+              <h4 className="text-xs font-semibold text-foreground">PDF Tools</h4>
+              <ul className="space-y-1.5 text-xs text-muted-foreground">
+                <li><Link href="/merge-pdf" className="hover:text-foreground transition-colors">Merge PDF</Link></li>
+                <li><Link href="/split-pdf" className="hover:text-foreground transition-colors">Split PDF</Link></li>
+                <li><Link href="/pdf-compressor" className="hover:text-foreground transition-colors">Compress PDF</Link></li>
+                <li><Link href="/rotate-pdf" className="hover:text-foreground transition-colors">Rotate PDF</Link></li>
+                <li><Link href="/watermark-pdf" className="hover:text-foreground transition-colors">Watermark PDF</Link></li>
+                <li><Link href="/sign-pdf" className="hover:text-foreground transition-colors">Sign PDF</Link></li>
+              </ul>
+            </div>
 
-          {/* Column 2: IMAGE TOOLS */}
-          <div className="space-y-1.5">
-            <h4 className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-foreground">IMAGE TOOLS</h4>
-            <ul className="space-y-1 text-[10px] sm:text-[11px] text-muted-foreground font-medium leading-tight">
-              <li><Link href="/image-compressor" className="hover:text-foreground transition-colors">Compress Image</Link></li>
-              <li><Link href="/jpg-to-pdf" className="hover:text-foreground transition-colors">Image to PDF</Link></li>
-              <li><Link href="/convert-image" className="hover:text-foreground transition-colors">Convert &amp; Resize</Link></li>
-              <li><Link href="/ssc-photo-resizer" className="hover:text-foreground transition-colors">Passport Photo</Link></li>
-              <li><Link href="/image-upscaler" className="hover:text-foreground transition-colors">AI Image Upscaler</Link></li>
-              <li><Link href="/pdf-to-word" className="hover:text-foreground transition-colors">PDF &amp; Image Markup Studio</Link></li>
-              <li><Link href="/ssc-photo-resizer" className="hover:text-foreground transition-colors">SSC Photo Resizer</Link></li>
-            </ul>
-          </div>
+            <div className="space-y-2.5">
+              <h4 className="text-xs font-semibold text-foreground">Image Tools</h4>
+              <ul className="space-y-1.5 text-xs text-muted-foreground">
+                <li><Link href="/image-compressor" className="hover:text-foreground transition-colors">Compress Image</Link></li>
+                <li><Link href="/jpg-to-pdf" className="hover:text-foreground transition-colors">Image to PDF</Link></li>
+                <li><Link href="/convert-image" className="hover:text-foreground transition-colors">Convert &amp; Resize</Link></li>
+                <li><Link href="/ssc-photo-resizer" className="hover:text-foreground transition-colors">SSC Photo Resizer</Link></li>
+                <li><Link href="/image-upscaler" className="hover:text-foreground transition-colors">Image Upscaler</Link></li>
+                <li><Link href="/pdf-to-word" className="hover:text-foreground transition-colors">PDF &amp; Image Markup</Link></li>
+              </ul>
+            </div>
 
-          {/* Column 3: COMPANY */}
-          <div className="space-y-1.5">
-            <h4 className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-foreground">COMPANY</h4>
-            <ul className="space-y-1 text-[10px] sm:text-[11px] text-muted-foreground font-medium leading-tight">
-              <li><Link href="/privacy" className="hover:text-foreground transition-colors">Privacy Policy</Link></li>
-              <li><Link href="/terms" className="hover:text-foreground transition-colors">Terms of Use</Link></li>
-              <li><Link href="/contact" className="hover:text-foreground transition-colors font-bold text-primary">Contact Us</Link></li>
-            </ul>
+            <div className="space-y-2.5">
+              <h4 className="text-xs font-semibold text-foreground">Company</h4>
+              <ul className="space-y-1.5 text-xs text-muted-foreground">
+                <li><Link href="/privacy" className="hover:text-foreground transition-colors">Privacy Policy</Link></li>
+                <li><Link href="/terms" className="hover:text-foreground transition-colors">Terms of Use</Link></li>
+                <li><Link href="/contact" className="hover:text-foreground transition-colors">Contact Us</Link></li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        {/* Copyright & Privacy Banner (Screenshot 1 exact match) */}
-        <div className="pt-6 border-t border-border/40 text-center space-y-1.5">
-          <p className="text-xs text-muted-foreground font-medium">
-            © 2026 <strong className="text-foreground font-black">PixlExpert</strong>. All rights reserved.
+        {/* Bottom Copyright */}
+        <div className="pt-6 border-t border-border/60 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground">
+          <p>© 2026 PixlExpert. All rights reserved.</p>
+          <p className="inline-flex items-center gap-1.5">
+            <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+            <span>Privacy-first in-browser processing</span>
           </p>
-          <div className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground text-center">
-            100% IN-BROWSER PRIVACY • FILES NEVER UPLOADED
-          </div>
         </div>
       </div>
     </footer>
