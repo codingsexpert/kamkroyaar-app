@@ -135,7 +135,7 @@ export function HeroSection() {
 
           {/* Right Column: Interactive App Frame Preview */}
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-border bg-card shadow-lg shadow-black/[0.04] dark:shadow-black/30 overflow-hidden">
+            <div className="rounded-2xl border border-border/70 bg-card/70 backdrop-blur-xl shadow-lg shadow-black/[0.04] dark:shadow-black/30 overflow-hidden">
               {/* Window Top Bar */}
               <div className="flex items-center justify-between border-b border-border bg-muted/40 px-4 py-2.5">
                 <div className="flex items-center gap-1.5">

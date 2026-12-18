@@ -21,7 +21,7 @@ export function FeaturesSection() {
         {/* Asymmetric Bento Grid */}
         <div className="grid gap-4 grid-cols-1 md:grid-cols-12">
           {/* Card 1: Privacy Pipeline */}
-          <div className="md:col-span-7 rounded-xl border border-border bg-card p-5 sm:p-6 flex flex-col justify-between gap-5">
+          <div className="md:col-span-7 rounded-xl border border-border/70 bg-card/70 backdrop-blur-md p-5 sm:p-6 flex flex-col justify-between gap-5">
             <div>
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mb-3.5">
                 <ShieldCheck className="h-4.5 w-4.5" />
@@ -46,7 +46,7 @@ export function FeaturesSection() {
           </div>
 
           {/* Card 2: Exact KB/MB Precision */}
-          <div className="md:col-span-5 rounded-xl border border-border bg-card p-5 sm:p-6 flex flex-col justify-between gap-5">
+          <div className="md:col-span-5 rounded-xl border border-border/70 bg-card/70 backdrop-blur-md p-5 sm:p-6 flex flex-col justify-between gap-5">
             <div>
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mb-3.5">
                 <Zap className="h-4.5 w-4.5" />
@@ -73,7 +73,7 @@ export function FeaturesSection() {
           </div>
 
           {/* Card 3: Exam Presets */}
-          <div className="md:col-span-5 rounded-xl border border-border bg-card p-5 sm:p-6">
+          <div className="md:col-span-5 rounded-xl border border-border/70 bg-card/70 backdrop-blur-md p-5 sm:p-6">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mb-3.5">
               <GraduationCap className="h-4.5 w-4.5" />
             </div>
@@ -86,7 +86,7 @@ export function FeaturesSection() {
           </div>
 
           {/* Card 4: Unified Suite */}
-          <div className="md:col-span-7 rounded-xl border border-border bg-card p-5 sm:p-6">
+          <div className="md:col-span-7 rounded-xl border border-border/70 bg-card/70 backdrop-blur-md p-5 sm:p-6">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mb-3.5">
               <Layers className="h-4.5 w-4.5" />
             </div>
