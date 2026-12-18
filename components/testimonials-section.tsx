@@ -80,7 +80,7 @@ const rowTwo: TestimonialItem[] = [
 
 function TestimonialCard({ item }: { item: TestimonialItem }) {
   return (
-    <article className="w-[272px] sm:w-[310px] shrink-0 rounded-[14px] border border-border bg-card p-4 sm:p-5 shadow-[0_1px_2px_rgba(9,9,11,0.04)] flex flex-col justify-between gap-3.5 transition-all duration-200 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-0.5 hover:border-foreground/20 motion-reduce:w-full">
+    <article className="w-[272px] sm:w-[310px] shrink-0 rounded-[14px] border border-black/[0.06] dark:border-white/10 bg-white dark:bg-card p-4 sm:p-5 shadow-[0_6px_20px_rgba(15,23,42,0.05)] flex flex-col justify-between gap-3.5 transition-all duration-200 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(15,23,42,0.09)] motion-reduce:w-full">
       <p className="text-[13.5px] leading-[1.55] text-foreground">
         &ldquo;{item.quote}&rdquo;
       </p>

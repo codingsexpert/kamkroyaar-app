@@ -4,14 +4,14 @@ import { ArrowLeft, Shield, Sparkles, FileText } from "lucide-react"
 import { PdfToWord } from "@/components/pdf-to-word"
 
 export const metadata: Metadata = {
-  title: "PDF to Word (.docx) Converter - Convert PDF to Editable Text | PixlExpert",
+  title: "Image to Text (OCR) Converter - Extract Text from Images | PixlExpert",
   description:
-    "Convert PDF pages to editable Word documents (.docx) and structured text online for free. 100% in-browser processing with 0% server uploads.",
+    "Extract editable text from JPG, PNG, and WebP images online for free. 100% in-browser OCR processing with 0% server uploads.",
 }
 
 export default function ImageToTextPage() {
   return (
-    <div className="min-h-screen pt-20 pb-16 bg-gradient-to-b from-background via-muted/30 to-background">
+    <div className="min-h-screen pt-20 pb-16 bg-transparent">
       <div className="container mx-auto px-4 max-w-5xl">
         {/* Navigation Breadcrumb */}
         <div className="mb-6">

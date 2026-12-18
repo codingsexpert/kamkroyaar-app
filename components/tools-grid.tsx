@@ -18,6 +18,9 @@ import {
   Maximize2,
   ArrowRight,
   Search,
+  Unlock,
+  ScanText,
+  Crop,
 } from "lucide-react"
 
 type CategoryFilter = "all" | "image" | "pdf"
@@ -194,6 +197,33 @@ const allTools: ToolItem[] = [
     icon: Lock,
     category: "pdf",
     tone: "rose",
+  },
+  {
+    id: "unlock-pdf",
+    href: "/unlock-pdf",
+    title: "Unlock PDF",
+    description: "Remove password restrictions from PDF files.",
+    icon: Unlock,
+    category: "pdf",
+    tone: "rose",
+  },
+  {
+    id: "passport-photo-maker",
+    href: "/passport-photo-maker",
+    title: "Passport Photo Maker",
+    description: "Create standard passport-size photos and sheets.",
+    icon: Crop,
+    category: "image",
+    tone: "amber",
+  },
+  {
+    id: "image-to-text",
+    href: "/image-to-text",
+    title: "Image to Text (OCR)",
+    description: "Extract editable text from images in your browser.",
+    icon: ScanText,
+    category: "image",
+    tone: "indigo",
   },
 ]
 

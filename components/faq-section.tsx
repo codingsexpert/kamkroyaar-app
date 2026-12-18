@@ -45,7 +45,7 @@ export function FaqSection() {
           </h2>
         </div>
 
-        <div className="divide-y divide-border rounded-xl border border-border bg-card">
+        <div className="divide-y divide-black/[0.06] dark:divide-white/10 rounded-xl border border-black/[0.06] dark:border-white/10 bg-white dark:bg-card shadow-[0_6px_20px_rgba(15,23,42,0.05)]">
           {faqs.map((faq) => {
             const isOpen = openId === faq.id
             return (

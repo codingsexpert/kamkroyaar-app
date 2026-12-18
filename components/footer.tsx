@@ -79,7 +79,7 @@ export function Footer() {
                 <LinkedInIcon className="h-4 w-4" />
               </a>
               <a
-                href="https://github.com"
+                href="https://github.com/codingsexpert"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub"

@@ -634,13 +634,13 @@ export function PdfToWord() {
   }
 
   return (
-    <Card className="rounded-3xl border-white/60 dark:border-white/10 bg-white/60 dark:bg-slate-900/60 shadow-2xl backdrop-blur-2xl overflow-hidden">
+    <Card className="rounded-2xl border border-black/[0.06] dark:border-white/10 bg-white dark:bg-card shadow-[0_6px_20px_rgba(15,23,42,0.05)] overflow-hidden">
       <CardContent className="p-4 sm:p-6 space-y-6">
         {/* Header */}
         <div className="flex items-center justify-between pb-4 border-b border-border/40">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr from-rose-500 via-pink-500 to-amber-500 text-white shadow-md shadow-pink-500/25">
-              <PenTool className="h-5 w-5 font-black" />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 ring-1 ring-indigo-500/25">
+              <PenTool className="h-5 w-5" />
             </div>
             <div>
               <h2 className="text-base sm:text-lg font-black text-foreground tracking-tight">
@@ -675,8 +675,8 @@ export function PdfToWord() {
             }`}
           >
             <input {...getInputProps()} />
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-tr from-rose-500 via-pink-500 to-amber-500 text-white shadow-lg shadow-pink-500/25 mb-4">
-              <PenTool className="h-8 w-8 font-black" />
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 ring-1 ring-indigo-500/25 mb-4">
+              <PenTool className="h-8 w-8" />
             </div>
             <h3 className="text-base sm:text-lg font-black text-foreground mb-1">
               Select or Drop PDF Document or Image

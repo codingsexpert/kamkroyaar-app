@@ -167,7 +167,7 @@ export function ImageToText() {
   }
 
   return (
-    <Card className="rounded-3xl border-white/60 dark:border-white/10 bg-white/60 dark:bg-slate-900/60 shadow-2xl backdrop-blur-2xl overflow-hidden">
+    <Card className="rounded-2xl border border-black/[0.06] dark:border-white/10 bg-white dark:bg-card shadow-[0_6px_20px_rgba(15,23,42,0.05)] overflow-hidden">
       <CardContent className="p-4 sm:p-6 space-y-6">
         {/* Header */}
         <div className="flex items-center justify-between pb-4 border-b border-border/40">
@@ -284,7 +284,7 @@ export function ImageToText() {
             <Button
               onClick={handleExtractText}
               disabled={isExtracting}
-              className="w-full h-12 rounded-2xl bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-600 text-white font-black text-sm shadow-lg shadow-cyan-500/25 hover:scale-[1.01] transition-all"
+              className="w-full h-12 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-xs transition-colors"
             >
               {isExtracting ? (
                 <span className="flex items-center gap-2">

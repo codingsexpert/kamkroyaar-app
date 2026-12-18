@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function PdfToWordPage() {
   return (
-    <div className="min-h-screen pt-20 pb-16 bg-gradient-to-b from-background via-muted/30 to-background">
+    <div className="min-h-screen pt-20 pb-16 bg-transparent">
       <div className="container mx-auto px-4 max-w-5xl">
         {/* Navigation Breadcrumb */}
         <div className="mb-6">
