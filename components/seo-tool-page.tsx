@@ -4,7 +4,6 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { ImageCompressor } from "@/components/image-compressor"
 import { PdfCompressor } from "@/components/pdf-compressor"
-import { AdSlot } from "@/components/ad-slot"
 import type { SeoToolPage } from "@/lib/seo-pages"
 import { siteUrl } from "@/lib/seo-pages"
 
@@ -97,9 +96,6 @@ export function SeoToolPageView({ page }: { page: SeoToolPage }) {
             {page.tool === "image" ? <ImageCompressor /> : <PdfCompressor />}
           </div>
         </section>
-
-        {/* Ad Placement: Tool Page Sponsored Banner */}
-        <AdSlot slotId={process.env.NEXT_PUBLIC_AD_SLOT_PRIMARY} className="my-4" />
 
         {/* FAQs */}
         <section className="border-t border-border/50 bg-muted/20 py-10">

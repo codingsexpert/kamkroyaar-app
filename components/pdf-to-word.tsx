@@ -80,11 +80,11 @@ const colorPresets = [
 export function PdfToWord() {
   const [file, setFile] = useState<File | null>(null)
   const [totalPagesCount, setTotalPagesCount] = useState<number>(0)
-  
+
   const [isProcessing, setIsProcessing] = useState(false)
   const [progressPercent, setProgressPercent] = useState<number>(0)
   const [progressStatus, setProgressStatus] = useState<string>("")
-  
+
   // Markup Toolbar States
   const [activeTool, setActiveTool] = useState<MarkupTool>("pen")
   const [activeColor, setActiveColor] = useState<string>("#EF4444") // Default Red Pen
@@ -157,7 +157,7 @@ export function PdfToWord() {
     setProgressStatus("Loading PDF Document...")
     try {
       const arrayBuffer = await selectedFile.arrayBuffer()
-      
+
       const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs")
       try {
         pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs"
@@ -668,11 +668,10 @@ export function PdfToWord() {
         {!file && (
           <div
             {...getRootProps()}
-            className={`border-2 border-dashed rounded-3xl p-8 sm:p-12 text-center cursor-pointer transition-all duration-300 ${
-              isDragActive
+            className={`border-2 border-dashed rounded-3xl p-8 sm:p-12 text-center cursor-pointer transition-all duration-300 ${isDragActive
                 ? "border-rose-500 bg-rose-500/10 scale-[1.01]"
                 : "border-rose-500/30 hover:border-rose-500/60 bg-rose-500/5 hover:bg-rose-500/10"
-            }`}
+              }`}
           >
             <input {...getInputProps()} />
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 ring-1 ring-indigo-500/25 mb-4">
@@ -764,11 +763,10 @@ export function PdfToWord() {
                   <button
                     type="button"
                     onClick={() => setActiveTool("pen")}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
-                      activeTool === "pen"
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${activeTool === "pen"
                         ? "bg-rose-500 text-white shadow-md shadow-rose-500/30"
                         : "bg-slate-800/80 text-slate-300 hover:text-white hover:bg-slate-800"
-                    }`}
+                      }`}
                   >
                     <PenTool className="h-4 w-4" /> Freehand Pen
                   </button>
@@ -776,11 +774,10 @@ export function PdfToWord() {
                   <button
                     type="button"
                     onClick={() => setActiveTool("highlighter")}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
-                      activeTool === "highlighter"
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${activeTool === "highlighter"
                         ? "bg-amber-500 text-slate-950 font-black shadow-md shadow-amber-500/30"
                         : "bg-slate-800/80 text-slate-300 hover:text-white hover:bg-slate-800"
-                    }`}
+                      }`}
                   >
                     <Highlighter className="h-4 w-4" /> Highlighter Marker
                   </button>
@@ -788,11 +785,10 @@ export function PdfToWord() {
                   <button
                     type="button"
                     onClick={() => setActiveTool("text")}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
-                      activeTool === "text"
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${activeTool === "text"
                         ? "bg-blue-600 text-white shadow-md shadow-blue-500/30"
                         : "bg-slate-800/80 text-slate-300 hover:text-white hover:bg-slate-800"
-                    }`}
+                      }`}
                   >
                     <Type className="h-4 w-4" /> Text Box
                   </button>
@@ -843,11 +839,10 @@ export function PdfToWord() {
                         type="button"
                         onClick={() => setActiveColor(c.value)}
                         style={{ backgroundColor: c.value }}
-                        className={`h-7 w-7 rounded-full border-2 transition-transform shrink-0 ${
-                          activeColor === c.value
+                        className={`h-7 w-7 rounded-full border-2 transition-transform shrink-0 ${activeColor === c.value
                             ? "border-cyan-400 scale-110 shadow-md ring-2 ring-cyan-400/50"
                             : "border-slate-700 hover:scale-105"
-                        }`}
+                          }`}
                         title={c.label}
                       />
                     ))}
@@ -906,15 +901,14 @@ export function PdfToWord() {
                       onTouchStart={(e) => handlePointerDown(pa.pageNum, e)}
                       onTouchMove={(e) => handlePointerMove(pa.pageNum, e)}
                       onTouchEnd={() => handlePointerUp(pa.pageNum)}
-                      className={`relative rounded-2xl overflow-hidden border border-border/50 bg-slate-950 flex flex-col items-center shadow-inner select-none ${
-                        activeTool === "pen"
+                      className={`relative rounded-2xl overflow-hidden border border-border/50 bg-slate-950 flex flex-col items-center shadow-inner select-none ${activeTool === "pen"
                           ? "cursor-crosshair"
                           : activeTool === "highlighter"
-                          ? "cursor-crosshair"
-                          : activeTool === "text"
-                          ? "cursor-text"
-                          : "cursor-default"
-                      }`}
+                            ? "cursor-crosshair"
+                            : activeTool === "text"
+                              ? "cursor-text"
+                              : "cursor-default"
+                        }`}
                     >
                       {/* Visual Rendered Canvas */}
                       <div className="w-full bg-slate-900/50 p-2 sm:p-4 flex justify-center overflow-x-auto">
@@ -943,7 +937,7 @@ export function PdfToWord() {
                               i === 0
                                 ? `M ${pt.xPercent.toFixed(3)} ${pt.yPercent.toFixed(3)}`
                                 : `${acc} L ${pt.xPercent.toFixed(3)} ${pt.yPercent.toFixed(3)}`
-                            , "")
+                              , "")
 
                             return (
                               <path
@@ -969,7 +963,7 @@ export function PdfToWord() {
                                 i === 0
                                   ? `M ${pt.xPercent.toFixed(3)} ${pt.yPercent.toFixed(3)}`
                                   : `${acc} L ${pt.xPercent.toFixed(3)} ${pt.yPercent.toFixed(3)}`
-                              , "")}
+                                , "")}
                               fill="none"
                               stroke={activeColor}
                               strokeWidth={(activeTool === "highlighter" ? activeStrokeWidth * 1.4 : activeStrokeWidth * 0.4)}

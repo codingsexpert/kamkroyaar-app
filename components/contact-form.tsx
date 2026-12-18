@@ -143,11 +143,7 @@ export function ContactForm() {
 
   return (
     <div className="w-full max-w-md mx-auto relative group">
-      {/* Liquid Multi-Gradient Ambient Glow Effect */}
-      <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-purple-500 via-pink-500 to-rose-500 opacity-35 blur-xl group-hover:opacity-50 transition-opacity duration-500 pointer-events-none" />
-
-      {/* Frosted Liquid Glass Card Container */}
-      <div className="relative rounded-3xl border border-white/80 dark:border-white/15 bg-white/70 dark:bg-slate-900/70 p-6 sm:p-7 shadow-2xl backdrop-blur-2xl space-y-5 transition-all">
+      <div className="relative rounded-2xl border border-black/[0.06] dark:border-white/10 bg-white dark:bg-card p-6 sm:p-7 shadow-[0_6px_24px_rgba(15,23,42,0.06)] space-y-5 transition-all">
         {isSuccess ? (
           <div className="py-10 text-center space-y-4 animate-fade-in">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-500 text-white shadow-lg shadow-emerald-500/20">
@@ -162,7 +158,7 @@ export function ContactForm() {
             <Button
               type="button"
               onClick={() => setIsSuccess(false)}
-              className="mt-3 text-xs font-black rounded-full px-7 h-10 bg-gradient-to-r from-purple-600 to-pink-600 text-white hover:from-purple-500 hover:to-pink-500 shadow-md transition-all cursor-pointer"
+              className="mt-3 text-xs font-semibold rounded-lg px-7 h-10 bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition-colors cursor-pointer"
             >
               Send Another Message
             </Button>
@@ -171,7 +167,7 @@ export function ContactForm() {
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Header Title Accent */}
             <div className="flex items-center gap-2 pb-1 border-b border-border/40">
-              <div className="h-2 w-2 rounded-full bg-gradient-to-r from-purple-500 to-pink-500" />
+              <div className="h-2 w-2 rounded-full bg-emerald-500" />
               <span className="text-xs font-black uppercase tracking-wider text-muted-foreground">
                 Fill Your Details
               </span>
@@ -260,7 +256,7 @@ export function ContactForm() {
 
             {/* Strong Alphanumeric Security Captcha Box with Single Error Display */}
             <div className="pt-1">
-              <div className="p-4 rounded-2xl bg-gradient-to-r from-purple-500/10 via-pink-500/10 to-rose-500/10 border border-purple-500/30 backdrop-blur-md space-y-3">
+              <div className="p-4 rounded-xl bg-muted/40 border border-border space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
                     <Lock className="h-4 w-4 text-purple-600 dark:text-purple-400" />
@@ -364,7 +360,7 @@ export function ContactForm() {
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="w-full h-12 text-base sm:text-sm font-black shadow-lg shadow-purple-500/25 bg-gradient-to-r from-purple-600 via-pink-600 to-rose-600 hover:from-purple-500 hover:via-pink-500 hover:to-rose-500 text-white rounded-xl transition-all duration-300 transform hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
+              className="w-full h-11 text-sm font-semibold shadow-xs bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl transition-colors cursor-pointer"
             >
               {isSubmitting ? (
                 <>

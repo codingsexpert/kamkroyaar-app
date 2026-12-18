@@ -93,9 +93,6 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  other: {
-    'google-adsense-account': 'ca-pub-8888109959356207',
-  },
   category: 'technology',
 }
 
@@ -141,7 +138,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim() || 'ca-pub-8888109959356207'
   const enableVercelAnalytics = process.env.NEXT_PUBLIC_SITE_URL?.includes('pixlexpert.com') ?? false
 
   return (
@@ -159,15 +155,6 @@ export default function RootLayout({
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
-        {adsenseClient ? (
-          <Script
-            id="adsense-script"
-            async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
-            crossOrigin="anonymous"
-            strategy="afterInteractive"
-          />
-        ) : null}
 
         <ThemeProvider
           attribute="class"

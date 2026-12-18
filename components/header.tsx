@@ -307,21 +307,21 @@ export function Header() {
               </button>
             </SheetTrigger>
 
-            {/* Mobile Drawer Popup Content (Liquid Glass Multi-Gradient) */}
-            <SheetContent side="right" className="w-full max-w-[340px] sm:max-w-[380px] p-0 overflow-y-auto overflow-x-hidden touch-pan-y overscroll-contain bg-gradient-to-b from-card/98 via-background/98 to-purple-950/25 backdrop-blur-2xl border-l border-white/20 dark:border-white/10 shadow-2xl z-[100]">
+            {/* Mobile Drawer Popup Content */}
+            <SheetContent side="right" className="w-full max-w-[340px] sm:max-w-[380px] p-0 overflow-y-auto overflow-x-hidden touch-pan-y overscroll-contain bg-[#FAF8F4] dark:bg-background border-l border-black/[0.06] dark:border-white/10 shadow-2xl z-[100]">
               {/* Accessible Header Box */}
-              <div className="p-4 sm:p-5 pb-4 border-b border-border/40 space-y-2 sticky top-0 z-20 bg-background/90 backdrop-blur-xl">
+              <div className="p-4 sm:p-5 pb-4 border-b border-black/[0.06] dark:border-white/10 space-y-2 sticky top-0 z-20 bg-[#FAF8F4]/95 dark:bg-background/95 backdrop-blur-md">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr from-purple-500 via-pink-500 to-rose-500 text-white shadow-md shadow-purple-500/20">
-                      <FileDown className="h-5.5 w-5.5" />
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-xs">
+                      <FileDown className="h-5 w-5" />
                     </div>
                     <div>
-                      <SheetTitle className="text-lg font-black tracking-tight text-foreground text-left">
-                        Pixl<span className="bg-gradient-to-r from-purple-500 via-pink-500 to-rose-500 bg-clip-text text-transparent">Expert</span>
+                      <SheetTitle className="text-lg font-bold tracking-tight text-foreground text-left">
+                        Pixl<span className="text-emerald-600 dark:text-emerald-400">Expert</span>
                       </SheetTitle>
-                      <SheetDescription className="text-[10px] font-extrabold tracking-widest bg-gradient-to-r from-purple-500 to-pink-500 bg-clip-text text-transparent uppercase text-left">
-                        100% FREE • IN-BROWSER TOOLS
+                      <SheetDescription className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase text-left">
+                        100% Free • In-Browser Tools
                       </SheetDescription>
                     </div>
                   </div>
@@ -330,7 +330,7 @@ export function Header() {
                     <button
                       type="button"
                       onClick={() => setIsOpen(false)}
-                      className="flex h-8.5 w-8.5 items-center justify-center rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-600 dark:text-purple-300 hover:bg-purple-500/20 hover:scale-105 transition-all shadow-xs cursor-pointer"
+                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-black/[0.06] dark:border-white/10 bg-white dark:bg-card text-foreground hover:bg-muted transition-colors shadow-xs cursor-pointer"
                     >
                       <X className="h-4 w-4" />
                       <span className="sr-only">Close sidebar</span>
@@ -340,15 +340,15 @@ export function Header() {
               </div>
 
               <div className="p-4 sm:p-5 space-y-6">
-                {/* Category 1: 🖼️ IMAGE TOOLS */}
-                <div className="space-y-3">
+                {/* Category 1: IMAGE TOOLS */}
+                <div className="space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-black uppercase tracking-widest text-purple-600 dark:text-purple-400 flex items-center gap-1.5">
-                      <ImageIcon className="h-3.5 w-3.5 text-purple-500" />
-                      <span>IMAGE TOOLS</span>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                      <ImageIcon className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <span>Image Tools</span>
                     </span>
-                    <span className="rounded-full bg-gradient-to-r from-purple-500/15 to-pink-500/15 border border-purple-500/30 px-2.5 py-0.5 text-[9px] font-extrabold text-purple-700 dark:text-purple-300">
-                      7 Tools
+                    <span className="rounded-md bg-white dark:bg-card border border-black/[0.06] dark:border-white/10 px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+                      7 tools
                     </span>
                   </div>
 
@@ -359,22 +359,22 @@ export function Header() {
                         <SheetClose key={tool.title} asChild>
                           <Link
                             href={tool.href}
-                            className="group flex items-center justify-between p-2.5 sm:p-3 rounded-2xl border border-white/40 dark:border-white/10 bg-white/40 dark:bg-slate-900/40 hover:bg-gradient-to-r hover:from-purple-500/15 hover:to-pink-500/15 hover:border-purple-500/40 hover:shadow-md transition-all duration-200 w-full min-w-0 box-border"
+                            className="group flex items-center justify-between p-2.5 rounded-xl border border-black/[0.06] dark:border-white/10 bg-white dark:bg-card hover:border-emerald-500/40 shadow-[0_2px_8px_rgba(15,23,42,0.04)] transition-all duration-200 w-full min-w-0 box-border"
                           >
                             <div className="flex items-center gap-3 min-w-0 flex-1">
-                              <div className={`flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-xl ${tool.iconBg} group-hover:scale-105 transition-transform`}>
+                              <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${tool.iconBg}`}>
                                 <Icon className="h-4 w-4" />
                               </div>
                               <div className="min-w-0 flex-1">
-                                <div className="text-xs font-bold text-foreground truncate group-hover:text-purple-600 dark:group-hover:text-purple-300 transition-colors">
+                                <div className="text-xs font-semibold text-foreground truncate">
                                   {tool.title}
                                 </div>
-                                <div className="text-[10px] text-muted-foreground truncate font-medium">
+                                <div className="text-[11px] text-muted-foreground truncate">
                                   {tool.description}
                                 </div>
                               </div>
                             </div>
-                            <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-purple-500 group-hover:translate-x-0.5 transition-all ml-1" />
+                            <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground/60 group-hover:text-emerald-600 group-hover:translate-x-0.5 transition-all ml-1" />
                           </Link>
                         </SheetClose>
                       )
@@ -382,15 +382,15 @@ export function Header() {
                   </div>
                 </div>
 
-                {/* Category 2: 📄 PDF TOOLS */}
-                <div className="space-y-3 border-t border-border/40 pt-5">
+                {/* Category 2: PDF TOOLS */}
+                <div className="space-y-2.5 border-t border-black/[0.06] dark:border-white/10 pt-5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
-                      <FileText className="h-3.5 w-3.5 text-emerald-500" />
-                      <span>PDF TOOLS</span>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                      <FileText className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <span>PDF Tools</span>
                     </span>
-                    <span className="rounded-full bg-gradient-to-r from-emerald-500/15 to-teal-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[9px] font-extrabold text-emerald-700 dark:text-emerald-300">
-                      10 Tools
+                    <span className="rounded-md bg-white dark:bg-card border border-black/[0.06] dark:border-white/10 px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+                      10 tools
                     </span>
                   </div>
 
@@ -401,22 +401,22 @@ export function Header() {
                         <SheetClose key={tool.title} asChild>
                           <Link
                             href={tool.href}
-                            className="group flex items-center justify-between p-2.5 sm:p-3 rounded-2xl border border-white/40 dark:border-white/10 bg-white/40 dark:bg-slate-900/40 hover:bg-gradient-to-r hover:from-emerald-500/15 hover:to-teal-500/15 hover:border-emerald-500/40 hover:shadow-md transition-all duration-200 w-full min-w-0 box-border"
+                            className="group flex items-center justify-between p-2.5 rounded-xl border border-black/[0.06] dark:border-white/10 bg-white dark:bg-card hover:border-emerald-500/40 shadow-[0_2px_8px_rgba(15,23,42,0.04)] transition-all duration-200 w-full min-w-0 box-border"
                           >
                             <div className="flex items-center gap-3 min-w-0 flex-1">
-                              <div className={`flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-xl ${tool.iconBg} group-hover:scale-105 transition-transform`}>
+                              <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${tool.iconBg}`}>
                                 <Icon className="h-4 w-4" />
                               </div>
                               <div className="min-w-0 flex-1">
-                                <div className="text-xs font-bold text-foreground truncate group-hover:text-emerald-600 dark:group-hover:text-emerald-300 transition-colors">
+                                <div className="text-xs font-semibold text-foreground truncate">
                                   {tool.title}
                                 </div>
-                                <div className="text-[10px] text-muted-foreground truncate font-medium">
+                                <div className="text-[11px] text-muted-foreground truncate">
                                   {tool.description}
                                 </div>
                               </div>
                             </div>
-                            <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-emerald-500 group-hover:translate-x-0.5 transition-all ml-1" />
+                            <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground/60 group-hover:text-emerald-600 group-hover:translate-x-0.5 transition-all ml-1" />
                           </Link>
                         </SheetClose>
                       )
@@ -425,36 +425,34 @@ export function Header() {
                 </div>
 
                 {/* Bottom Quick Navigation Section */}
-                <div className="border-t border-border/40 pt-5 space-y-2.5">
-                  <div className="text-[10px] font-black uppercase tracking-widest text-muted-foreground flex items-center justify-between">
-                    <span>QUICK PAGES</span>
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <div className="border-t border-black/[0.06] dark:border-white/10 pt-5 space-y-2.5">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    Quick Pages
                   </div>
                   <div className="grid grid-cols-2 gap-2.5">
                     <SheetClose asChild>
                       <Link
                         href="/"
-                        className="group flex items-center gap-2.5 p-2.5 rounded-2xl border border-white/50 dark:border-white/10 bg-white/60 dark:bg-slate-900/60 hover:bg-gradient-to-r hover:from-emerald-500/15 hover:to-teal-500/15 hover:border-emerald-500/40 hover:shadow-md transition-all duration-200"
+                        className="group flex items-center gap-2.5 p-2.5 rounded-xl border border-black/[0.06] dark:border-white/10 bg-white dark:bg-card hover:border-emerald-500/40 shadow-[0_2px_8px_rgba(15,23,42,0.04)] transition-all"
                       >
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-500 text-white shadow-xs group-hover:scale-110 transition-transform duration-200">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
                           <HomeIcon className="h-4 w-4" />
                         </div>
-                        <span className="text-xs font-bold text-foreground group-hover:text-emerald-600 dark:group-hover:text-emerald-300 transition-colors">
+                        <span className="text-xs font-semibold text-foreground">
                           Home
                         </span>
                       </Link>
                     </SheetClose>
 
-
                     <SheetClose asChild>
                       <Link
                         href="/contact"
-                        className="group flex items-center gap-2.5 p-2.5 rounded-2xl border border-white/50 dark:border-white/10 bg-white/60 dark:bg-slate-900/60 hover:bg-gradient-to-r hover:from-sky-500/15 hover:to-indigo-500/15 hover:border-sky-500/40 hover:shadow-md transition-all duration-200"
+                        className="group flex items-center gap-2.5 p-2.5 rounded-xl border border-black/[0.06] dark:border-white/10 bg-white dark:bg-card hover:border-emerald-500/40 shadow-[0_2px_8px_rgba(15,23,42,0.04)] transition-all"
                       >
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-500 text-white shadow-xs group-hover:scale-110 transition-transform duration-200">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400">
                           <Mail className="h-4 w-4" />
                         </div>
-                        <span className="text-xs font-bold text-foreground group-hover:text-sky-600 dark:group-hover:text-sky-300 transition-colors">
+                        <span className="text-xs font-semibold text-foreground">
                           Contact
                         </span>
                       </Link>
@@ -463,12 +461,12 @@ export function Header() {
                     <SheetClose asChild>
                       <Link
                         href="/privacy"
-                        className="group flex items-center gap-2.5 p-2.5 rounded-2xl border border-white/50 dark:border-white/10 bg-white/60 dark:bg-slate-900/60 hover:bg-gradient-to-r hover:from-rose-500/15 hover:to-pink-500/15 hover:border-rose-500/40 hover:shadow-md transition-all duration-200"
+                        className="group flex items-center gap-2.5 p-2.5 rounded-xl border border-black/[0.06] dark:border-white/10 bg-white dark:bg-card hover:border-emerald-500/40 shadow-[0_2px_8px_rgba(15,23,42,0.04)] transition-all"
                       >
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-rose-500 to-pink-500 text-white shadow-xs group-hover:scale-110 transition-transform duration-200">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">
                           <Shield className="h-4 w-4" />
                         </div>
-                        <span className="text-xs font-bold text-foreground group-hover:text-rose-600 dark:group-hover:text-rose-300 transition-colors">
+                        <span className="text-xs font-semibold text-foreground">
                           Privacy
                         </span>
                       </Link>

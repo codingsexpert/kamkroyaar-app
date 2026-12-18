@@ -7,7 +7,6 @@ import { HowItWorksSection } from "@/components/how-it-works-section"
 import { TestimonialsSection } from "@/components/testimonials-section"
 import { FaqSection } from "@/components/faq-section"
 import { Footer } from "@/components/footer"
-import { AdSlot } from "@/components/ad-slot"
 
 export const metadata: Metadata = {
   title: "PixlExpert - Free In-Browser PDF & Media Suite | SSC Resizer & Image Tools",
@@ -25,8 +24,6 @@ export default function Home() {
         <HeroSection />
 
         <ToolsGrid />
-
-        <AdSlot slotId={process.env.NEXT_PUBLIC_AD_SLOT_MOBILE_INLINE} />
 
         <FeaturesSection />
 

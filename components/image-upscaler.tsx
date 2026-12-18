@@ -145,12 +145,12 @@ export function ImageUpscaler() {
   }
 
   return (
-    <Card className="rounded-3xl border-white/60 dark:border-white/10 bg-white/60 dark:bg-slate-900/60 shadow-2xl backdrop-blur-2xl overflow-hidden">
+    <Card className="rounded-2xl border border-black/[0.06] dark:border-white/10 bg-white dark:bg-card shadow-[0_6px_20px_rgba(15,23,42,0.05)] overflow-hidden">
       <CardContent className="p-4 sm:p-6 space-y-6">
         {/* Header */}
         <div className="flex items-center justify-between pb-4 border-b border-border/40">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr from-fuchsia-500 via-pink-500 to-rose-500 text-white shadow-md shadow-pink-500/20">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 ring-1 ring-emerald-500/25">
               <Maximize2 className="h-5 w-5" />
             </div>
             <div>
@@ -185,7 +185,7 @@ export function ImageUpscaler() {
             }`}
           >
             <input {...getInputProps()} />
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-tr from-pink-500 to-rose-500 text-white shadow-lg shadow-pink-500/25 mb-4">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 ring-1 ring-emerald-500/25 mb-4">
               <Upload className="h-8 w-8" />
             </div>
             <h3 className="text-base sm:text-lg font-black text-foreground mb-1">
@@ -216,7 +216,7 @@ export function ImageUpscaler() {
                       onClick={() => setScaleFactor(multiplier)}
                       className={`py-2 rounded-xl text-xs font-black transition-all ${
                         scaleFactor === multiplier
-                          ? "bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-md scale-105"
+                          ? "bg-emerald-600 text-white shadow-xs"
                           : "border border-border/60 bg-card text-foreground hover:bg-accent"
                       }`}
                     >
@@ -248,7 +248,7 @@ export function ImageUpscaler() {
             <Button
               onClick={handleUpscale}
               disabled={isProcessing}
-              className="w-full h-12 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 text-white font-black text-sm shadow-lg shadow-pink-500/25 hover:scale-[1.01] transition-all"
+              className="w-full h-12 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-xs transition-colors"
             >
               {isProcessing ? (
                 <span className="flex items-center gap-2">

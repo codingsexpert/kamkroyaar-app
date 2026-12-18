@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowLeft, Shield, Sparkles, FileText } from "lucide-react"
-import { PdfToWord } from "@/components/pdf-to-word"
+import { ArrowLeft, Shield, ScanText } from "lucide-react"
+import { ImageToText } from "@/components/image-to-text"
 
 export const metadata: Metadata = {
   title: "Image to Text (OCR) Converter - Extract Text from Images | PixlExpert",
@@ -25,29 +25,25 @@ export default function ImageToTextPage() {
 
         {/* Page Header */}
         <div className="text-center space-y-3 mb-8">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 px-3 py-1 text-xs font-black text-blue-600 dark:text-blue-400 shadow-xs">
-            <FileText className="h-3.5 w-3.5" /> PDF Document Utility
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/25 px-3 py-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+            <ScanText className="h-3.5 w-3.5" /> Browser OCR Utility
           </div>
-          <h1 className="text-2xl sm:text-4xl font-black text-foreground tracking-tight">
-            PDF to Word <span className="text-primary font-black">(.docx) &amp; Text Converter</span>
+          <h1 className="text-2xl sm:text-4xl font-bold text-foreground tracking-tight">
+            Image to Text <span className="text-emerald-600 dark:text-emerald-400">(OCR) Converter</span>
           </h1>
-          <p className="text-sm text-muted-foreground font-medium max-w-2xl mx-auto">
-            Extract clean structured text from any PDF document and export as an authentic Microsoft Word (.docx) file or text file with zero server uploads.
+          <p className="text-sm text-muted-foreground max-w-2xl mx-auto">
+            Extract editable text from any JPG, PNG, or WebP image directly in your browser with zero server uploads.
           </p>
 
-          <div className="flex items-center justify-center gap-4 text-xs font-bold text-muted-foreground pt-1">
+          <div className="flex items-center justify-center gap-4 text-xs font-medium text-muted-foreground pt-1">
             <span className="flex items-center gap-1">
               <Shield className="h-3.5 w-3.5 text-emerald-500" /> 100% In-Browser Privacy
-            </span>
-            <span>•</span>
-            <span className="flex items-center gap-1">
-              <Sparkles className="h-3.5 w-3.5 text-blue-500" /> Real .DOCX Export
             </span>
           </div>
         </div>
 
-        {/* Main PDF to Word Converter Component */}
-        <PdfToWord />
+        {/* Main Image to Text Component */}
+        <ImageToText />
       </div>
     </div>
   )
