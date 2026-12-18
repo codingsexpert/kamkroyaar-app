@@ -50,7 +50,7 @@ function DiscordIcon(props: React.SVGProps<SVGSVGElement>) {
 
 export function Footer() {
   return (
-    <footer className="border-t border-black/[0.06] dark:border-white/10 bg-[#FAF8F4]/90 dark:bg-background/80 pt-12 pb-10">
+    <footer className="border-t border-black/[0.06] dark:border-white/10 bg-[#F9F4EA]/95 dark:bg-background/80 pt-12 pb-10">
       <div className="container mx-auto px-4 max-w-6xl space-y-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           {/* Brand Column */}

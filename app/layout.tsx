@@ -142,7 +142,7 @@ export default function RootLayout({
 
   return (
     <html lang="en" suppressHydrationWarning className={`${jakarta.variable} ${mono.variable} font-sans overflow-x-hidden`}>
-      <body className={`${jakarta.className} font-sans antialiased bg-[#FAF8F4] dark:bg-[#0B0C0E] overflow-x-hidden min-h-screen`}>
+      <body className={`${jakarta.className} font-sans antialiased bg-[#F9F4EA] dark:bg-[#0B0C0E] overflow-x-hidden min-h-screen`}>
         <Script
           id="website-jsonld"
           type="application/ld+json"

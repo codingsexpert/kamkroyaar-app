@@ -171,7 +171,7 @@ export function Header() {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-black/[0.06] dark:border-white/10 bg-[#FAF8F4]/85 dark:bg-background/85 backdrop-blur-md transition-colors transform-gpu">
+    <header className="sticky top-0 z-50 w-full border-b border-black/[0.06] dark:border-white/10 bg-[#F9F4EA]/90 dark:bg-background/85 backdrop-blur-md transition-colors transform-gpu">
       <div className="container mx-auto flex h-16 items-center justify-between px-3 sm:px-6">
         {/* Left: Brand Logo */}
         <Link href="/" className="flex items-center gap-2.5 group">
@@ -308,9 +308,9 @@ export function Header() {
             </SheetTrigger>
 
             {/* Mobile Drawer Popup Content */}
-            <SheetContent side="right" className="w-full max-w-[340px] sm:max-w-[380px] p-0 overflow-y-auto overflow-x-hidden touch-pan-y overscroll-contain bg-[#FAF8F4] dark:bg-background border-l border-black/[0.06] dark:border-white/10 shadow-2xl z-[100]">
+            <SheetContent side="right" className="w-full max-w-[340px] sm:max-w-[380px] p-0 overflow-y-auto overflow-x-hidden touch-pan-y overscroll-contain bg-[#F9F4EA] dark:bg-background border-l border-black/[0.06] dark:border-white/10 shadow-2xl z-[100]">
               {/* Accessible Header Box */}
-              <div className="p-4 sm:p-5 pb-4 border-b border-black/[0.06] dark:border-white/10 space-y-2 sticky top-0 z-20 bg-[#FAF8F4]/95 dark:bg-background/95 backdrop-blur-md">
+              <div className="p-4 sm:p-5 pb-4 border-b border-black/[0.06] dark:border-white/10 space-y-2 sticky top-0 z-20 bg-[#F9F4EA]/95 dark:bg-background/95 backdrop-blur-md">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-xs">
