@@ -183,8 +183,22 @@ export function ToolsGrid() {
   })
 
   return (
-    <section id="tools" className="py-6 md:py-10">
+    <section id="tools" className="py-8 md:py-12 border-t border-border/60">
       <div className="container mx-auto px-4 max-w-6xl">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              Toolkit
+            </p>
+            <h2 className="mt-1 text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+              All PDF &amp; Image Tools
+            </h2>
+          </div>
+          <p className="text-xs text-muted-foreground font-mono">
+            {filteredTools.length} of {allTools.length} tools
+          </p>
+        </div>
+
         {/* Filter & Search Bar */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-6">
           <div className="inline-flex items-center rounded-lg border border-border bg-muted/50 p-1 self-start">
@@ -230,7 +244,7 @@ export function ToolsGrid() {
                 href={tool.href}
                 className="group block h-full"
               >
-                <div className="h-full rounded-xl border border-border bg-card p-4 transition-all duration-200 hover:border-emerald-500/50 hover:shadow-sm flex flex-col justify-between">
+                <div className="h-full rounded-xl border border-border bg-card p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-500/50 hover:shadow-md hover:shadow-black/[0.03] flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 transition-colors group-hover:bg-emerald-600 group-hover:text-white">
