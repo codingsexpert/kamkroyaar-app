@@ -4,6 +4,7 @@ import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { ThemeProvider } from '@/components/theme-provider'
 import { LiquidGlassBackground } from '@/components/liquid-glass-background'
+import { QuickDock } from '@/components/quick-dock'
 import { siteUrl } from '@/lib/seo-pages'
 import './globals.css'
 
@@ -177,6 +178,7 @@ export default function RootLayout({
         >
           <LiquidGlassBackground />
           {children}
+          <QuickDock />
         </ThemeProvider>
         {process.env.NODE_ENV === 'production' && enableVercelAnalytics ? <Analytics /> : null}
       </body>
