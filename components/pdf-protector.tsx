@@ -195,7 +195,7 @@ export function PdfProtector() {
             <Card
               className={`border-2 border-dashed transition-all duration-300 ${
                 isDragActive
-                  ? "dark-glass-panel border-primary bg-primary/5 scale-[1.02] animate-pulse-glow"
+                  ? "border-emerald-500 bg-emerald-500/5 scale-[1.01]"
                   : "dark-glass-panel border-border hover:border-primary/50 hover:bg-muted/50 dark:hover:bg-white/7"
               }`}
             >
@@ -348,7 +348,7 @@ export function PdfProtector() {
             <Card
               className={`border-2 border-dashed transition-all duration-300 ${
                 isDragActive
-                  ? "dark-glass-panel border-primary bg-primary/5 scale-[1.02] animate-pulse-glow"
+                  ? "border-emerald-500 bg-emerald-500/5 scale-[1.01]"
                   : "dark-glass-panel border-border hover:border-primary/50 hover:bg-muted/50 dark:hover:bg-white/7"
               }`}
             >

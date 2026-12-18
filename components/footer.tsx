@@ -70,15 +70,6 @@ export function Footer() {
 
             <div className="flex flex-wrap items-center gap-2.5 pt-2">
               <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-card text-foreground shadow-[0_6px_18px_rgba(15,23,42,0.06)] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(15,23,42,0.10)] transition-all"
-              >
-                <LinkedInIcon className="h-4 w-4" />
-              </a>
-              <a
                 href="https://github.com/codingsexpert"
                 target="_blank"
                 rel="noreferrer"
@@ -86,33 +77,6 @@ export function Footer() {
                 className="flex h-10 w-10 items-center justify-center rounded-xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-card text-foreground shadow-[0_6px_18px_rgba(15,23,42,0.06)] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(15,23,42,0.10)] transition-all"
               >
                 <GithubIcon className="h-4 w-4" />
-              </a>
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Instagram"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-card text-foreground shadow-[0_6px_18px_rgba(15,23,42,0.06)] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(15,23,42,0.10)] transition-all"
-              >
-                <InstagramIcon className="h-4 w-4" />
-              </a>
-              <a
-                href="https://x.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="X / Twitter"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-card text-foreground shadow-[0_6px_18px_rgba(15,23,42,0.06)] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(15,23,42,0.10)] transition-all"
-              >
-                <XTwitterIcon className="h-4 w-4" />
-              </a>
-              <a
-                href="https://discord.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Discord"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-card text-foreground shadow-[0_6px_18px_rgba(15,23,42,0.06)] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(15,23,42,0.10)] transition-all"
-              >
-                <DiscordIcon className="h-4 w-4" />
               </a>
               <Link
                 href="/contact"

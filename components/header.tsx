@@ -92,6 +92,13 @@ const imageToolsList = [
     icon: GraduationCap,
     iconBg: "bg-amber-500/15 text-amber-600 dark:text-amber-400 ring-1 ring-amber-500/25",
   },
+  {
+    href: "/image-to-text",
+    title: "Image to Text (OCR)",
+    description: "Extract editable text from images locally",
+    icon: FileText,
+    iconBg: "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 ring-1 ring-indigo-500/25",
+  },
 ]
 
 const pdfToolsList = [
@@ -160,8 +167,15 @@ const pdfToolsList = [
   },
   {
     href: "/protect-pdf",
-    title: "Protect & Unlock PDF",
-    description: "Encrypt PDF with password or unlock protected files",
+    title: "Protect PDF",
+    description: "Encrypt PDF with strong password protection",
+    icon: Lock,
+    iconBg: "bg-rose-500/15 text-rose-600 dark:text-rose-400 ring-1 ring-rose-500/25",
+  },
+  {
+    href: "/unlock-pdf",
+    title: "Unlock PDF",
+    description: "Remove password restrictions from PDF files",
     icon: Lock,
     iconBg: "bg-rose-500/15 text-rose-600 dark:text-rose-400 ring-1 ring-rose-500/25",
   },
@@ -208,7 +222,7 @@ export function Header() {
               <div className="w-[320px] max-w-[calc(100vw-2rem)] p-2 rounded-xl border border-border bg-popover shadow-lg space-y-1">
                 <div className="px-2.5 py-1 text-[11px] font-medium text-muted-foreground flex items-center justify-between">
                   <span>Image Utilities</span>
-                  <span className="text-[10px]">7 tools</span>
+                  <span className="text-[10px]">{imageToolsList.length} tools</span>
                 </div>
                 <div className="grid gap-0.5">
                   {imageToolsList.map((tool) => {
@@ -256,7 +270,7 @@ export function Header() {
               <div className="w-[320px] max-w-[calc(100vw-2rem)] p-2 rounded-xl border border-border bg-popover shadow-lg max-h-[420px] overflow-y-auto space-y-1">
                 <div className="px-2.5 py-1 text-[11px] font-medium text-muted-foreground flex items-center justify-between sticky top-0 bg-popover z-10">
                   <span>PDF Suite</span>
-                  <span className="text-[10px]">10 tools</span>
+                  <span className="text-[10px]">{pdfToolsList.length} tools</span>
                 </div>
                 <div className="grid gap-0.5">
                   {pdfToolsList.map((tool) => {
@@ -348,7 +362,7 @@ export function Header() {
                       <span>Image Tools</span>
                     </span>
                     <span className="rounded-md bg-white dark:bg-card border border-black/[0.06] dark:border-white/10 px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
-                      7 tools
+                      {imageToolsList.length} tools
                     </span>
                   </div>
 
@@ -390,7 +404,7 @@ export function Header() {
                       <span>PDF Tools</span>
                     </span>
                     <span className="rounded-md bg-white dark:bg-card border border-black/[0.06] dark:border-white/10 px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
-                      10 tools
+                      {pdfToolsList.length} tools
                     </span>
                   </div>
 

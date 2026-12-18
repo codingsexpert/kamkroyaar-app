@@ -112,7 +112,7 @@ export function HeroSection() {
                 href="#tools"
                 className="inline-flex items-center gap-2 rounded-lg border border-border bg-card hover:bg-muted/60 text-foreground px-5 py-2.5 text-sm font-medium transition-colors"
               >
-                <span>Browse 16 Tools</span>
+                <span>Browse 19 Tools</span>
               </a>
             </div>
 

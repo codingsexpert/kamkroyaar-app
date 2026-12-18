@@ -756,7 +756,7 @@ export function PdfToWord() {
             )}
 
             {/* FLOATING GLASS MARKUP TOOLBAR */}
-            <div className="sticky top-20 z-40 p-3 sm:p-4 rounded-3xl border border-white/70 dark:border-white/10 bg-slate-900/90 text-white shadow-2xl backdrop-blur-2xl space-y-3 animate-fade-in">
+            <div className="sticky top-20 z-40 p-3 sm:p-4 rounded-2xl border border-black/[0.08] bg-zinc-900 text-white shadow-xl space-y-3 animate-fade-in">
               <div className="flex items-center justify-between flex-wrap gap-3 border-b border-slate-800 pb-3">
                 {/* Tool Selector Buttons */}
                 <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
@@ -878,7 +878,7 @@ export function PdfToWord() {
                     {/* Page Header */}
                     <div className="flex items-center justify-between border-b border-border/40 pb-3">
                       <div className="flex items-center gap-2.5">
-                        <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-gradient-to-tr from-rose-500 to-pink-500 text-white font-black text-xs shadow-xs">
+                        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 font-semibold text-xs">
                           {pa.pageNum}
                         </span>
                         <span className="text-xs font-black text-foreground">

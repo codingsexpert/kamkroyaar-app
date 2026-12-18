@@ -49,11 +49,7 @@ export function SeoToolPageView({ page }: { page: SeoToolPage }) {
     <div className="flex min-h-screen flex-col">
       <Header />
       <main className="flex-1">
-        {/* Balanced Multi-Gradient Hero Section */}
-        <section className="relative overflow-hidden border-b border-border/50 bg-card/40 py-8 md:py-12">
-          <div className="absolute inset-0 -z-10 pointer-events-none overflow-hidden">
-            <div className="absolute left-1/2 -top-24 h-80 w-80 -translate-x-1/2 rounded-full bg-gradient-to-tr from-emerald-500/15 via-teal-500/15 to-cyan-500/15 blur-3xl opacity-60 animate-pulse" />
-          </div>
+        <section className="border-b border-black/[0.06] dark:border-white/10 py-8 md:py-12">
 
           <div className="container mx-auto px-4">
             <div className="mb-4">
@@ -104,7 +100,7 @@ export function SeoToolPageView({ page }: { page: SeoToolPage }) {
               <h2 className="text-lg font-bold text-center text-foreground">Frequently Asked Questions</h2>
               <div className="grid gap-3 md:grid-cols-2">
                 {page.faqs.map((faq) => (
-                  <article key={faq.question} className="rounded-xl border border-border/70 bg-card/80 p-4 shadow-sm space-y-1">
+                  <article key={faq.question} className="rounded-xl border border-black/[0.06] dark:border-white/10 bg-white dark:bg-card p-4 shadow-[0_6px_20px_rgba(15,23,42,0.05)] space-y-1">
                     <h3 className="text-xs font-bold text-foreground">{faq.question}</h3>
                     <p className="text-[11px] text-muted-foreground font-medium leading-relaxed">{faq.answer}</p>
                   </article>
