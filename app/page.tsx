@@ -6,6 +6,7 @@ import { FeaturesSection } from "@/components/features-section"
 import { HowItWorksSection } from "@/components/how-it-works-section"
 import { TestimonialsSection } from "@/components/testimonials-section"
 import { FaqSection } from "@/components/faq-section"
+import { TubesCtaSection } from "@/components/tubes-cta-section"
 import { Footer } from "@/components/footer"
 import { AdSlot } from "@/components/ad-slot"
 
@@ -35,6 +36,8 @@ export default function Home() {
         <TestimonialsSection />
 
         <FaqSection />
+
+        <TubesCtaSection />
       </main>
 
       {/* Section 8: Colored Brand Badges Footer */}
