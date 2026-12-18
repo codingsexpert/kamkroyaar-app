@@ -99,6 +99,8 @@ export function Footer() {
                 <li><Link href="/rotate-pdf" className="hover:text-foreground transition-colors">Rotate PDF</Link></li>
                 <li><Link href="/watermark-pdf" className="hover:text-foreground transition-colors">Watermark PDF</Link></li>
                 <li><Link href="/sign-pdf" className="hover:text-foreground transition-colors">Sign PDF</Link></li>
+                <li><Link href="/protect-pdf" className="hover:text-foreground transition-colors">Protect PDF</Link></li>
+                <li><Link href="/unlock-pdf" className="hover:text-foreground transition-colors">Unlock PDF</Link></li>
               </ul>
             </div>
 
@@ -108,8 +110,10 @@ export function Footer() {
                 <li><Link href="/image-compressor" className="hover:text-foreground transition-colors">Compress Image</Link></li>
                 <li><Link href="/jpg-to-pdf" className="hover:text-foreground transition-colors">Image to PDF</Link></li>
                 <li><Link href="/convert-image" className="hover:text-foreground transition-colors">Convert &amp; Resize</Link></li>
+                <li><Link href="/passport-photo-maker" className="hover:text-foreground transition-colors">Passport Photo Maker</Link></li>
                 <li><Link href="/ssc-photo-resizer" className="hover:text-foreground transition-colors">SSC Photo Resizer</Link></li>
                 <li><Link href="/image-upscaler" className="hover:text-foreground transition-colors">Image Upscaler</Link></li>
+                <li><Link href="/image-to-text" className="hover:text-foreground transition-colors">Image to Text (OCR)</Link></li>
                 <li><Link href="/pdf-to-word" className="hover:text-foreground transition-colors">PDF &amp; Image Markup</Link></li>
               </ul>
             </div>

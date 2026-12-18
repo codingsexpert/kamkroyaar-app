@@ -42,7 +42,7 @@ export default function SplitPdfPage() {
                 <span>Instant Extractor</span>
               </div>
               <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-foreground">
-                Split PDF <span className="text-primary font-black">Extract Pages</span>
+                Split PDF <span className="text-primary font-bold">Extract Pages</span>
               </h1>
               <p className="mx-auto max-w-xl text-xs sm:text-sm text-muted-foreground font-medium leading-relaxed">
                 Extract specific pages or custom ranges (e.g. 1, 3-5, 8) from your PDF files with instant 100% browser privacy.

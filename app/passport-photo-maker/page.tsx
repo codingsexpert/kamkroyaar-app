@@ -42,7 +42,7 @@ export default function PassportPhotoPage() {
                 <span>Official Preset Tool</span>
               </div>
               <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-foreground">
-                Passport Photo <span className="text-primary font-black">&amp; Signature Cropper</span>
+                Passport Photo <span className="text-primary font-bold">&amp; Signature Cropper</span>
               </h1>
               <p className="mx-auto max-w-2xl text-sm sm:text-base text-muted-foreground font-medium leading-relaxed">
                 Crop your photo and signature to exact dimensions required for Indian Passport, SSC CGL/CHSL, UPSC, IBPS Bank, and Govt job applications.

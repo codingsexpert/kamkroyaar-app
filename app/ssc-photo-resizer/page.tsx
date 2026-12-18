@@ -50,7 +50,7 @@ export default function SscPhotoResizerPage() {
                 <span>Dedicated SSC Portal Tool</span>
               </div>
               <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-foreground">
-                SSC Photo <span className="text-primary font-black">&amp; Signature Resizer</span>
+                SSC Photo <span className="text-primary font-bold">&amp; Signature Resizer</span>
               </h1>
               <p className="mx-auto max-w-2xl text-xs sm:text-sm text-muted-foreground font-medium leading-relaxed">
                 Automatically crop and compress your photo (20-50 KB, 3.5x4.5cm) and signature (10-20 KB, 4.0x2.0cm) to pass SSC portal validation error-free.

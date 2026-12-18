@@ -43,7 +43,7 @@ export default function JpgToPdfPage() {
                 <span>Image Utility</span>
               </div>
               <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-foreground">
-                Convert Images <span className="text-primary font-black">to PDF</span>
+                Convert Images <span className="text-primary font-bold">to PDF</span>
               </h1>
               <p className="mx-auto max-w-2xl text-sm sm:text-base text-muted-foreground font-medium leading-relaxed">
                 Combine your JPG, PNG, or WebP photos into a single PDF file. Custom page margins, A4/Letter size options, and page re-order controls.

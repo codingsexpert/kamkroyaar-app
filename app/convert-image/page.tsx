@@ -42,7 +42,7 @@ export default function ConvertImagePage() {
                 <span>Batch Converter</span>
               </div>
               <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-foreground">
-                Image Format <span className="text-primary font-black">Converter &amp; Resizer</span>
+                Image Format <span className="text-primary font-bold">Converter &amp; Resizer</span>
               </h1>
               <p className="mx-auto max-w-2xl text-sm sm:text-base text-muted-foreground font-medium leading-relaxed">
                 Convert your images to PNG, JPG, or WebP formats in seconds. Optionally resize image dimensions with high quality retention.

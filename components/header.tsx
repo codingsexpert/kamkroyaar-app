@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import {
   FileDown,
@@ -183,6 +183,12 @@ const pdfToolsList = [
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
+  const [mounted, setMounted] = useState(false)
+  const { resolvedTheme, setTheme } = useTheme()
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-black/[0.06] dark:border-white/10 bg-[#F9F4EA]/90 dark:bg-background/85 backdrop-blur-md transition-colors transform-gpu">
@@ -306,6 +312,18 @@ export function Header() {
 
         {/* Right Actions & Mobile Hamburger Menu Trigger */}
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+            aria-label="Toggle theme"
+            className="flex h-8.5 w-8.5 items-center justify-center rounded-lg border border-black/[0.06] dark:border-white/10 bg-white dark:bg-card text-foreground shadow-[0_2px_8px_rgba(15,23,42,0.04)] hover:bg-muted transition-colors cursor-pointer"
+          >
+            {mounted && resolvedTheme === "dark" ? (
+              <Sun className="h-4 w-4" />
+            ) : (
+              <Moon className="h-4 w-4" />
+            )}
+          </button>
           <AuthModal />
 
           {/* Mobile Drawer Trigger Sheet */}

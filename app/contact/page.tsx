@@ -21,7 +21,7 @@ export default function ContactPage() {
               <span>Get In Touch</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-foreground">
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
               Contact <span className="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">PixlExpert</span>
             </h1>
 

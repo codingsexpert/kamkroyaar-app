@@ -42,7 +42,7 @@ export default function MergePdfPage() {
                 <span>Popular Utility</span>
               </div>
               <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-foreground">
-                Merge PDF <span className="text-primary font-black">Files Online</span>
+                Merge PDF <span className="text-primary font-bold">Files Online</span>
               </h1>
               <p className="mx-auto max-w-xl text-xs sm:text-sm text-muted-foreground font-medium leading-relaxed">
                 Combine multiple PDF documents into a single organized file. Adjust page sequence and merge in seconds.
