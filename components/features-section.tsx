@@ -21,7 +21,7 @@ export function FeaturesSection() {
         {/* Asymmetric Bento Grid */}
         <div className="grid gap-4 grid-cols-1 md:grid-cols-12">
           {/* Card 1: Privacy Pipeline */}
-          <div className="md:col-span-7 rounded-xl border border-border/80 bg-card/85 p-5 sm:p-6 flex flex-col justify-between gap-5">
+          <div className="md:col-span-7 rounded-xl border border-black/[0.06] dark:border-white/10 bg-white dark:bg-card p-5 sm:p-6 shadow-[0_6px_20px_rgba(15,23,42,0.05)] flex flex-col justify-between gap-5">
             <div>
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400 ring-1 ring-emerald-500/25 mb-3.5">
                 <ShieldCheck className="h-4.5 w-4.5" />
@@ -46,7 +46,7 @@ export function FeaturesSection() {
           </div>
 
           {/* Card 2: Exact KB/MB Precision */}
-          <div className="md:col-span-5 rounded-xl border border-border/80 bg-card/85 p-5 sm:p-6 flex flex-col justify-between gap-5">
+          <div className="md:col-span-5 rounded-xl border border-black/[0.06] dark:border-white/10 bg-white dark:bg-card p-5 sm:p-6 shadow-[0_6px_20px_rgba(15,23,42,0.05)] flex flex-col justify-between gap-5">
             <div>
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-500/15 text-amber-400 ring-1 ring-amber-500/25 mb-3.5">
                 <Zap className="h-4.5 w-4.5" />
@@ -71,7 +71,7 @@ export function FeaturesSection() {
           </div>
 
           {/* Card 3: Exam Presets */}
-          <div className="md:col-span-5 rounded-xl border border-border/80 bg-card/85 p-5 sm:p-6">
+          <div className="md:col-span-5 rounded-xl border border-black/[0.06] dark:border-white/10 bg-white dark:bg-card p-5 sm:p-6 shadow-[0_6px_20px_rgba(15,23,42,0.05)]">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-500/15 text-sky-400 ring-1 ring-sky-500/25 mb-3.5">
               <GraduationCap className="h-4.5 w-4.5" />
             </div>
@@ -84,7 +84,7 @@ export function FeaturesSection() {
           </div>
 
           {/* Card 4: Unified Suite */}
-          <div className="md:col-span-7 rounded-xl border border-border/80 bg-card/85 p-5 sm:p-6">
+          <div className="md:col-span-7 rounded-xl border border-black/[0.06] dark:border-white/10 bg-white dark:bg-card p-5 sm:p-6 shadow-[0_6px_20px_rgba(15,23,42,0.05)]">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-500/15 text-indigo-400 ring-1 ring-indigo-500/25 mb-3.5">
               <Layers className="h-4.5 w-4.5" />
             </div>

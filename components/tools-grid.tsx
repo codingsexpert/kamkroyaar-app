@@ -273,7 +273,7 @@ export function ToolsGrid() {
                 href={tool.href}
                 className="group block h-full"
               >
-                <div className="h-full rounded-xl border border-border/80 bg-card/85 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-500/50 hover:bg-card hover:shadow-md hover:shadow-black/10 flex flex-col justify-between">
+                <div className="h-full rounded-xl border border-black/[0.06] dark:border-white/10 bg-white dark:bg-card p-4 shadow-[0_6px_20px_rgba(15,23,42,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-500/40 hover:shadow-[0_12px_28px_rgba(15,23,42,0.09)] flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-3">
                       <div

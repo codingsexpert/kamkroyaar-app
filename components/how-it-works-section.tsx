@@ -48,7 +48,7 @@ export function HowItWorksSection() {
             return (
               <div
                 key={item.step}
-                className="rounded-xl border border-border/80 bg-card/85 p-5"
+                className="rounded-xl border border-black/[0.06] dark:border-white/10 bg-white dark:bg-card p-5 shadow-[0_6px_20px_rgba(15,23,42,0.05)]"
               >
                 <div className="flex items-center justify-between mb-4">
                   <div

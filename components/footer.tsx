@@ -50,7 +50,7 @@ function DiscordIcon(props: React.SVGProps<SVGSVGElement>) {
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-muted/20 pt-10 pb-8">
+    <footer className="border-t border-black/[0.06] dark:border-white/10 bg-[#FAF8F4]/90 dark:bg-background/80 pt-12 pb-10">
       <div className="container mx-auto px-4 max-w-6xl space-y-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           {/* Brand Column */}
@@ -68,58 +68,58 @@ export function Footer() {
               Free online PDF and image utilities designed for speed and privacy. Core tools process directly in your browser.
             </p>
 
-            <div className="flex flex-wrap items-center gap-1.5 pt-1">
+            <div className="flex flex-wrap items-center gap-2.5 pt-2">
               <a
                 href="https://linkedin.com"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
-                className="flex h-6.5 w-6.5 sm:h-7 sm:w-7 items-center justify-center rounded-full border border-border/70 bg-card text-foreground hover:bg-emerald-500 hover:text-white hover:border-emerald-500 transition-all shadow-2xs"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-card text-foreground shadow-[0_6px_18px_rgba(15,23,42,0.06)] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(15,23,42,0.10)] transition-all"
               >
-                <LinkedInIcon className="h-3 w-3" />
+                <LinkedInIcon className="h-4 w-4" />
               </a>
               <a
                 href="https://github.com"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub"
-                className="flex h-6.5 w-6.5 sm:h-7 sm:w-7 items-center justify-center rounded-full border border-border/70 bg-card text-foreground hover:bg-emerald-500 hover:text-white hover:border-emerald-500 transition-all shadow-2xs"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-card text-foreground shadow-[0_6px_18px_rgba(15,23,42,0.06)] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(15,23,42,0.10)] transition-all"
               >
-                <GithubIcon className="h-3 w-3" />
+                <GithubIcon className="h-4 w-4" />
               </a>
               <a
                 href="https://instagram.com"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram"
-                className="flex h-6.5 w-6.5 sm:h-7 sm:w-7 items-center justify-center rounded-full border border-border/70 bg-card text-foreground hover:bg-emerald-500 hover:text-white hover:border-emerald-500 transition-all shadow-2xs"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-card text-foreground shadow-[0_6px_18px_rgba(15,23,42,0.06)] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(15,23,42,0.10)] transition-all"
               >
-                <InstagramIcon className="h-3 w-3" />
+                <InstagramIcon className="h-4 w-4" />
               </a>
               <a
                 href="https://x.com"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="X / Twitter"
-                className="flex h-6.5 w-6.5 sm:h-7 sm:w-7 items-center justify-center rounded-full border border-border/70 bg-card text-foreground hover:bg-emerald-500 hover:text-white hover:border-emerald-500 transition-all shadow-2xs"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-card text-foreground shadow-[0_6px_18px_rgba(15,23,42,0.06)] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(15,23,42,0.10)] transition-all"
               >
-                <XTwitterIcon className="h-3 w-3" />
+                <XTwitterIcon className="h-4 w-4" />
               </a>
               <a
                 href="https://discord.com"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Discord"
-                className="flex h-6.5 w-6.5 sm:h-7 sm:w-7 items-center justify-center rounded-full border border-border/70 bg-card text-foreground hover:bg-emerald-500 hover:text-white hover:border-emerald-500 transition-all shadow-2xs"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-card text-foreground shadow-[0_6px_18px_rgba(15,23,42,0.06)] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(15,23,42,0.10)] transition-all"
               >
-                <DiscordIcon className="h-3 w-3" />
+                <DiscordIcon className="h-4 w-4" />
               </a>
               <Link
                 href="/contact"
                 aria-label="Contact Email"
-                className="flex h-6.5 w-6.5 sm:h-7 sm:w-7 items-center justify-center rounded-full border border-border/70 bg-card text-foreground hover:bg-emerald-500 hover:text-white hover:border-emerald-500 transition-all shadow-2xs"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-card text-foreground shadow-[0_6px_18px_rgba(15,23,42,0.06)] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(15,23,42,0.10)] transition-all"
               >
-                <Mail className="h-3 w-3" />
+                <Mail className="h-4 w-4" />
               </Link>
             </div>
           </div>

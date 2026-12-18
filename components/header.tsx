@@ -171,7 +171,7 @@ export function Header() {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur-md transition-colors transform-gpu">
+    <header className="sticky top-0 z-50 w-full border-b border-black/[0.06] dark:border-white/10 bg-[#FAF8F4]/85 dark:bg-background/85 backdrop-blur-md transition-colors transform-gpu">
       <div className="container mx-auto flex h-16 items-center justify-between px-3 sm:px-6">
         {/* Left: Brand Logo */}
         <Link href="/" className="flex items-center gap-2.5 group">
