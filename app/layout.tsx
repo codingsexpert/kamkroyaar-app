@@ -126,11 +126,6 @@ const organizationJsonLd = {
   name: 'PixlExpert',
   url: siteUrl,
   logo: `${siteUrl}/icon.svg`,
-  sameAs: [
-    'https://linkedin.com',
-    'https://github.com',
-    'https://twitter.com',
-  ],
 }
 
 export default function RootLayout({
