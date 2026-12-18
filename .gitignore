@@ -40,3 +40,5 @@ test_*.pdf
 # Python virtualenv
 .venv/
 .venv-pdf/
+.vercel
+.env*
