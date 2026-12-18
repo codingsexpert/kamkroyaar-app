@@ -95,19 +95,23 @@ export function TubesBackground({
     }
   }, [initialColors, initialLightColors])
 
-  const handleClick = () => {
-    if (!enableClickInteraction || !tubesRef.current) return
-    tubesRef.current.tubes.setColors(randomColors(3))
-    tubesRef.current.tubes.setLightsColors(randomColors(4))
-  }
+  useEffect(() => {
+    if (!enableClickInteraction) return
+    const onWindowClick = () => {
+      if (!tubesRef.current) return
+      tubesRef.current.tubes.setColors(randomColors(3))
+      tubesRef.current.tubes.setLightsColors(randomColors(4))
+    }
+    window.addEventListener("click", onWindowClick)
+    return () => window.removeEventListener("click", onWindowClick)
+  }, [enableClickInteraction])
 
   return (
     <div
       className={cn(
-        "relative w-full h-full min-h-[340px] overflow-hidden bg-zinc-950",
+        "relative w-full h-full overflow-hidden bg-zinc-950",
         className
       )}
-      onClick={handleClick}
     >
       <canvas
         ref={canvasRef}
