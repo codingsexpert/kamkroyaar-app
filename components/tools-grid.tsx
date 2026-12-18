@@ -21,6 +21,7 @@ import {
 } from "lucide-react"
 
 type CategoryFilter = "all" | "image" | "pdf"
+type IconTone = "emerald" | "sky" | "indigo" | "amber" | "rose"
 
 interface ToolItem {
   id: string
@@ -29,6 +30,18 @@ interface ToolItem {
   description: string
   icon: React.ElementType
   category: "image" | "pdf"
+  tone: IconTone
+}
+
+const toneClasses: Record<IconTone, string> = {
+  emerald:
+    "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 ring-1 ring-emerald-500/25 group-hover:bg-emerald-500 group-hover:text-white group-hover:ring-emerald-500",
+  sky: "bg-sky-500/15 text-sky-600 dark:text-sky-400 ring-1 ring-sky-500/25 group-hover:bg-sky-500 group-hover:text-white group-hover:ring-sky-500",
+  indigo:
+    "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 ring-1 ring-indigo-500/25 group-hover:bg-indigo-500 group-hover:text-white group-hover:ring-indigo-500",
+  amber:
+    "bg-amber-500/15 text-amber-600 dark:text-amber-400 ring-1 ring-amber-500/25 group-hover:bg-amber-500 group-hover:text-white group-hover:ring-amber-500",
+  rose: "bg-rose-500/15 text-rose-600 dark:text-rose-400 ring-1 ring-rose-500/25 group-hover:bg-rose-500 group-hover:text-white group-hover:ring-rose-500",
 }
 
 const categories: Array<{ id: CategoryFilter; label: string }> = [
@@ -45,6 +58,7 @@ const allTools: ToolItem[] = [
     description: "Combine multiple PDF files into one organized document.",
     icon: Layers,
     category: "pdf",
+    tone: "sky",
   },
   {
     id: "split-pdf",
@@ -53,6 +67,7 @@ const allTools: ToolItem[] = [
     description: "Extract specific pages or page ranges in seconds.",
     icon: Scissors,
     category: "pdf",
+    tone: "sky",
   },
   {
     id: "organize-pdf",
@@ -61,6 +76,7 @@ const allTools: ToolItem[] = [
     description: "Reorder pages or remove unwanted PDF pages.",
     icon: LayoutGrid,
     category: "pdf",
+    tone: "sky",
   },
   {
     id: "sign-pdf",
@@ -69,6 +85,7 @@ const allTools: ToolItem[] = [
     description: "Draw your electronic signature and place it on a PDF.",
     icon: PenTool,
     category: "pdf",
+    tone: "indigo",
   },
   {
     id: "pdf-compressor",
@@ -77,6 +94,7 @@ const allTools: ToolItem[] = [
     description: "Reduce PDF file size to an exact KB or MB target.",
     icon: FileText,
     category: "pdf",
+    tone: "emerald",
   },
   {
     id: "pdf-to-jpg",
@@ -85,6 +103,7 @@ const allTools: ToolItem[] = [
     description: "Extract high-resolution JPG images from PDF pages.",
     icon: ImageIcon,
     category: "pdf",
+    tone: "amber",
   },
   {
     id: "rotate-pdf",
@@ -93,6 +112,7 @@ const allTools: ToolItem[] = [
     description: "Rotate PDF pages by 90, 180, or 270 degrees.",
     icon: RotateCw,
     category: "pdf",
+    tone: "sky",
   },
   {
     id: "watermark-pdf",
@@ -101,6 +121,7 @@ const allTools: ToolItem[] = [
     description: "Stamp custom text watermarks across PDF pages.",
     icon: Stamp,
     category: "pdf",
+    tone: "indigo",
   },
   {
     id: "page-numbers-pdf",
@@ -109,6 +130,7 @@ const allTools: ToolItem[] = [
     description: "Add automatic page numbers to headers or footers.",
     icon: Hash,
     category: "pdf",
+    tone: "indigo",
   },
   {
     id: "image-compressor",
@@ -117,6 +139,7 @@ const allTools: ToolItem[] = [
     description: "Shrink JPG, PNG, and WebP to exact KB/MB limits.",
     icon: ImageIcon,
     category: "image",
+    tone: "emerald",
   },
   {
     id: "jpg-to-pdf",
@@ -125,6 +148,7 @@ const allTools: ToolItem[] = [
     description: "Convert and combine multiple photos into a clean PDF.",
     icon: FileText,
     category: "image",
+    tone: "amber",
   },
   {
     id: "convert-image",
@@ -133,6 +157,7 @@ const allTools: ToolItem[] = [
     description: "Convert formats (JPG, PNG, WebP) and dimensions.",
     icon: FileType,
     category: "image",
+    tone: "amber",
   },
   {
     id: "passport-photo-cropper",
@@ -141,6 +166,7 @@ const allTools: ToolItem[] = [
     description: "Resize exam photos and signatures to 20–50 KB.",
     icon: GraduationCap,
     category: "image",
+    tone: "amber",
   },
   {
     id: "image-upscaler",
@@ -149,6 +175,7 @@ const allTools: ToolItem[] = [
     description: "Upscale photos 2x, 3x, or 4x with crisp detail.",
     icon: Maximize2,
     category: "image",
+    tone: "emerald",
   },
   {
     id: "pdf-to-word",
@@ -157,6 +184,7 @@ const allTools: ToolItem[] = [
     description: "Draw, highlight text, and annotate PDF documents.",
     icon: PenTool,
     category: "pdf",
+    tone: "indigo",
   },
   {
     id: "protect-pdf",
@@ -165,6 +193,7 @@ const allTools: ToolItem[] = [
     description: "Lock PDFs with strong password encryption.",
     icon: Lock,
     category: "pdf",
+    tone: "rose",
   },
 ]
 
@@ -187,7 +216,7 @@ export function ToolsGrid() {
       <div className="container mx-auto px-4 max-w-6xl">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-500">
               Toolkit
             </p>
             <h2 className="mt-1 text-xl sm:text-2xl font-bold tracking-tight text-foreground">
@@ -201,7 +230,7 @@ export function ToolsGrid() {
 
         {/* Filter & Search Bar */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-6">
-          <div className="inline-flex items-center rounded-lg border border-border bg-muted/50 p-1 self-start">
+          <div className="inline-flex items-center rounded-lg border border-border/80 bg-card/85 p-1 self-start">
             {categories.map((cat) => {
               const isActive = activeCategory === cat.id
               return (
@@ -211,7 +240,7 @@ export function ToolsGrid() {
                   onClick={() => setActiveCategory(cat.id)}
                   className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                     isActive
-                      ? "bg-background text-foreground shadow-2xs"
+                      ? "bg-emerald-600 text-white shadow-2xs"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
@@ -229,12 +258,12 @@ export function ToolsGrid() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search tools..."
               aria-label="Search tools"
-              className="w-full rounded-lg border border-border bg-card pl-8 pr-3 py-1.5 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500/60"
+              className="w-full rounded-lg border border-border/80 bg-card/85 pl-8 pr-3 py-1.5 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500/60"
             />
           </div>
         </div>
 
-        {/* Clean SaaS Tool Cards */}
+        {/* Optimized 60fps Tool Cards with Curated Semantic Icon Colors */}
         <div className="grid gap-3.5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           {filteredTools.map((tool) => {
             const Icon = tool.icon
@@ -244,16 +273,18 @@ export function ToolsGrid() {
                 href={tool.href}
                 className="group block h-full"
               >
-                <div className="h-full rounded-xl border border-border/70 bg-card/70 backdrop-blur-md p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-500/50 hover:bg-card/85 hover:shadow-md hover:shadow-black/[0.03] flex flex-col justify-between">
+                <div className="h-full rounded-xl border border-border/80 bg-card/85 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-500/50 hover:bg-card hover:shadow-md hover:shadow-black/10 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 transition-colors group-hover:bg-emerald-600 group-hover:text-white">
+                      <div
+                        className={`flex h-9 w-9 items-center justify-center rounded-lg transition-colors duration-200 ${toneClasses[tool.tone]}`}
+                      >
                         <Icon className="h-4.5 w-4.5" />
                       </div>
-                      <ArrowRight className="h-4 w-4 text-muted-foreground/50 transition-all group-hover:text-emerald-600 dark:group-hover:text-emerald-400 group-hover:translate-x-0.5" />
+                      <ArrowRight className="h-4 w-4 text-muted-foreground/40 transition-all group-hover:text-emerald-500 group-hover:translate-x-0.5" />
                     </div>
 
-                    <h3 className="text-sm font-semibold text-foreground group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                    <h3 className="text-sm font-semibold text-foreground transition-colors">
                       {tool.title}
                     </h3>
                     <p className="mt-1 text-xs text-muted-foreground leading-relaxed line-clamp-2">

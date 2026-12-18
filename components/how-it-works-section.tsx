@@ -8,27 +8,30 @@ const steps = [
     title: "Drop your files",
     description: "Select or drag JPG, PNG, WebP, or PDF files directly into the workspace.",
     icon: Upload,
+    tone: "bg-sky-500/15 text-sky-400 ring-1 ring-sky-500/25",
   },
   {
     step: "02",
     title: "Set your target",
     description: "Pick a target KB/MB size, exam preset, page range, or signature placement.",
     icon: Sliders,
+    tone: "bg-indigo-500/15 text-indigo-400 ring-1 ring-indigo-500/25",
   },
   {
     step: "03",
     title: "Download instantly",
     description: "Review the exact size reduction and save your output file right away.",
     icon: Download,
+    tone: "bg-emerald-500/15 text-emerald-400 ring-1 ring-emerald-500/25",
   },
 ]
 
 export function HowItWorksSection() {
   return (
-    <section className="py-12 md:py-16 border-t border-border/50">
+    <section className="py-12 md:py-16 border-t border-border/60">
       <div className="container mx-auto px-4 max-w-6xl">
         <div className="max-w-2xl mb-8">
-          <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+          <p className="text-xs font-semibold uppercase tracking-wider text-emerald-500">
             Workflow
           </p>
           <h2 className="mt-1.5 text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
@@ -45,10 +48,12 @@ export function HowItWorksSection() {
             return (
               <div
                 key={item.step}
-                className="rounded-xl border border-border/70 bg-card/70 backdrop-blur-md p-5"
+                className="rounded-xl border border-border/80 bg-card/85 p-5"
               >
                 <div className="flex items-center justify-between mb-4">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                  <div
+                    className={`flex h-9 w-9 items-center justify-center rounded-lg ${item.tone}`}
+                  >
                     <Icon className="h-4.5 w-4.5" />
                   </div>
                   <span className="font-mono text-xs font-semibold text-muted-foreground">

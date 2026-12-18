@@ -171,7 +171,7 @@ export function Header() {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/50 bg-background/70 backdrop-blur-xl transition-colors transform-gpu">
+    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur-md transition-colors transform-gpu">
       <div className="container mx-auto flex h-16 items-center justify-between px-3 sm:px-6">
         {/* Left: Brand Logo */}
         <Link href="/" className="flex items-center gap-2.5 group">
@@ -220,7 +220,7 @@ export function Header() {
                         className="group/item flex items-center justify-between p-2 rounded-lg hover:bg-muted/60 transition-colors cursor-pointer"
                       >
                         <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                          <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md ${tool.iconBg}`}>
                             <Icon className="h-4 w-4" />
                           </div>
                           <div className="min-w-0 flex-1">
@@ -268,7 +268,7 @@ export function Header() {
                         className="group/item flex items-center justify-between p-2 rounded-lg hover:bg-muted/60 transition-colors cursor-pointer"
                       >
                         <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                          <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md ${tool.iconBg}`}>
                             <Icon className="h-4 w-4" />
                           </div>
                           <div className="min-w-0 flex-1">

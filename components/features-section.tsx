@@ -7,7 +7,7 @@ export function FeaturesSection() {
     <section className="py-12 md:py-16 border-t border-border/60">
       <div className="container mx-auto px-4 max-w-6xl">
         <div className="max-w-2xl mb-8">
-          <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+          <p className="text-xs font-semibold uppercase tracking-wider text-emerald-500">
             Why PixlExpert
           </p>
           <h2 className="mt-1.5 text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
@@ -21,9 +21,9 @@ export function FeaturesSection() {
         {/* Asymmetric Bento Grid */}
         <div className="grid gap-4 grid-cols-1 md:grid-cols-12">
           {/* Card 1: Privacy Pipeline */}
-          <div className="md:col-span-7 rounded-xl border border-border/70 bg-card/70 backdrop-blur-md p-5 sm:p-6 flex flex-col justify-between gap-5">
+          <div className="md:col-span-7 rounded-xl border border-border/80 bg-card/85 p-5 sm:p-6 flex flex-col justify-between gap-5">
             <div>
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mb-3.5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400 ring-1 ring-emerald-500/25 mb-3.5">
                 <ShieldCheck className="h-4.5 w-4.5" />
               </div>
               <h3 className="text-base font-semibold text-foreground">
@@ -34,10 +34,10 @@ export function FeaturesSection() {
               </p>
             </div>
 
-            <div className="rounded-lg border border-border bg-muted/30 p-3 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+            <div className="rounded-lg border border-border/80 bg-muted/40 p-3 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
               <span className="text-muted-foreground">document.pdf</span>
               <span className="text-muted-foreground/50">→</span>
-              <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-emerald-700 dark:text-emerald-300 font-medium">
+              <span className="rounded bg-emerald-500/15 px-2 py-0.5 text-emerald-400 font-medium">
                 Browser Engine
               </span>
               <span className="text-muted-foreground/50">→</span>
@@ -46,9 +46,9 @@ export function FeaturesSection() {
           </div>
 
           {/* Card 2: Exact KB/MB Precision */}
-          <div className="md:col-span-5 rounded-xl border border-border/70 bg-card/70 backdrop-blur-md p-5 sm:p-6 flex flex-col justify-between gap-5">
+          <div className="md:col-span-5 rounded-xl border border-border/80 bg-card/85 p-5 sm:p-6 flex flex-col justify-between gap-5">
             <div>
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mb-3.5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-500/15 text-amber-400 ring-1 ring-amber-500/25 mb-3.5">
                 <Zap className="h-4.5 w-4.5" />
               </div>
               <h3 className="text-base font-semibold text-foreground">
@@ -59,22 +59,20 @@ export function FeaturesSection() {
               </p>
             </div>
 
-            <div className="rounded-lg border border-border bg-muted/30 p-3 space-y-2">
+            <div className="rounded-lg border border-border/80 bg-muted/40 p-3 space-y-2">
               <div className="flex items-center justify-between text-xs font-mono">
                 <span className="text-muted-foreground">Target: 100 KB</span>
-                <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
-                  96 KB
-                </span>
+                <span className="text-emerald-400 font-semibold">96 KB</span>
               </div>
               <div className="h-1.5 w-full rounded-full bg-border overflow-hidden">
-                <div className="h-full w-[92%] rounded-full bg-emerald-600" />
+                <div className="h-full w-[92%] rounded-full bg-emerald-500" />
               </div>
             </div>
           </div>
 
           {/* Card 3: Exam Presets */}
-          <div className="md:col-span-5 rounded-xl border border-border/70 bg-card/70 backdrop-blur-md p-5 sm:p-6">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mb-3.5">
+          <div className="md:col-span-5 rounded-xl border border-border/80 bg-card/85 p-5 sm:p-6">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-500/15 text-sky-400 ring-1 ring-sky-500/25 mb-3.5">
               <GraduationCap className="h-4.5 w-4.5" />
             </div>
             <h3 className="text-base font-semibold text-foreground">
@@ -86,8 +84,8 @@ export function FeaturesSection() {
           </div>
 
           {/* Card 4: Unified Suite */}
-          <div className="md:col-span-7 rounded-xl border border-border/70 bg-card/70 backdrop-blur-md p-5 sm:p-6">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mb-3.5">
+          <div className="md:col-span-7 rounded-xl border border-border/80 bg-card/85 p-5 sm:p-6">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-500/15 text-indigo-400 ring-1 ring-indigo-500/25 mb-3.5">
               <Layers className="h-4.5 w-4.5" />
             </div>
             <h3 className="text-base font-semibold text-foreground">
